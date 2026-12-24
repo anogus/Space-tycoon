@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -36,461 +35,146 @@ canvas{display:block;width:100%;height:100%}
 #leftArea{position:absolute;left:0;top:35%;bottom:0;width:42%;pointer-events:auto}
 #rotate{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#ffffff99}
 #portrait{display:none;position:absolute;inset:0;background:#07101d;z-index:20;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px}
-@media(orientation:portrait){
- #portrait{display:flex}
-}
+@media(orientation:portrait){#portrait{display:flex}}
 </style>
 </head>
 <body>
-
 <div id="menu">
- <div class="logo">HERO ARENA</div>
- <div class="subtitle">TACTICAL ROBOT BATTLE • VERSION 3.2</div>
+ <div class="logo">HERO ARENA</div><div class="subtitle">TACTICAL ROBOT BATTLE • VERSION 3.2</div>
  <div class="balance">Кредиты: <span id="credits">500</span> ◆</div>
  <div class="tabs">
-  <button onclick="showTab('home')">ГЛАВНАЯ</button>
-  <button onclick="showTab('heroes')">ГЕРОИ</button>
-  <button onclick="showTab('weapons')">ОРУЖИЕ</button>
-  <button onclick="showTab('skins')">СКИНЫ</button>
+  <button onclick="showTab('home')">ГЛАВНАЯ</button><button onclick="showTab('heroes')">ГЕРОИ</button>
+  <button onclick="showTab('weapons')">ОРУЖИЕ</button><button onclick="showTab('skins')">СКИНЫ</button>
   <button onclick="showTab('cases')">КЕЙСЫ</button>
  </div>
- <div id="content"></div>
- <button class="primary" onclick="startGame()">▶ ИГРАТЬ</button>
+ <div id="content"></div><button class="primary" onclick="startGame()">▶ ИГРАТЬ</button>
 </div>
-
 <div id="game">
  <canvas id="view"></canvas>
  <div id="hud">
-  <div id="topHud">
-   <span>HERO ARENA</span>
-   <button id="exit" onclick="endGame()">ВЫЙТИ ✕</button>
-  </div>
-  <div id="rotate">ПРАВАЯ ЧАСТЬ ЭКРАНА — ПОВОРОТ</div>
-  <div id="ammo">∞ ЭНЕРГИЯ</div>
-  <div id="leftArea"></div>
-  <div id="lookArea"></div>
-  <div id="joyBase"><div id="joyKnob"></div></div>
-  <button id="reload" onclick="reloadGun()">ЗАРЯД</button>
-  <button id="fire">ОГОНЬ</button>
+  <div id="topHud"><span>HERO ARENA</span><button id="exit" onclick="endGame()">ВЫЙТИ ✕</button></div>
+  <div id="rotate">ПРАВАЯ ЧАСТЬ ЭКРАНА — ПОВОРОТ</div><div id="ammo">ЭНЕРГИЯ: 20 / 20</div>
+  <div id="leftArea"></div><div id="lookArea"></div><div id="joyBase"><div id="joyKnob"></div></div>
+  <button id="reload" onclick="reloadGun()">ЗАРЯД</button><button id="fire">ОГОНЬ</button>
  </div>
  <div id="portrait">↻<br><br>ПОВЕРНИ ТЕЛЕФОН ГОРИЗОНТАЛЬНО</div>
 </div>
-
 <script>
 const $=id=>document.getElementById(id);
 const heroes=[
- {name:"НОВА",desc:"Универсальный боец",color:"#38dfff",price:0},
- {name:"ТЕНЬ",desc:"Тёмная броня",color:"#a17bff",price:250},
- {name:"БАЙТ",desc:"Технологичный робот",color:"#57ff9b",price:350},
- {name:"ФЕНИКС",desc:"Огненная броня",color:"#ff884b",price:450},
- {name:"АРКТИК",desc:"Ледяной защитник",color:"#9ceaff",price:500},
- {name:"КОСМОС",desc:"Космическая броня",color:"#e58bff",price:650}
-];
+{name:"НОВА",desc:"Универсальный боец",color:"#38dfff",price:0},{name:"ТЕНЬ",desc:"Тёмная броня",color:"#a17bff",price:250},
+{name:"БАЙТ",desc:"Технологичный робот",color:"#57ff9b",price:350},{name:"ФЕНИКС",desc:"Огненная броня",color:"#ff884b",price:450},
+{name:"АРКТИК",desc:"Ледяной защитник",color:"#9ceaff",price:500},{name:"КОСМОС",desc:"Космическая броня",color:"#e58bff",price:650}];
 const weapons=[
- {name:"ИМПУЛЬС",desc:"Стандартный энергетический бластер",price:0,color:"#45dfff"},
- {name:"ПЛАЗМА",desc:"Усиленный плазменный бластер",price:300,color:"#ff8b45"},
- {name:"НЕОН",desc:"Бластер с неоновым ядром",price:450,color:"#a67bff"},
- {name:"ГРОМ",desc:"Мощный энергетический излучатель",price:600,color:"#ffe16b"},
- {name:"СПЕКТР",desc:"Экспериментальная технология",price:800,color:"#72ffb2"}
-];
+{name:"ИМПУЛЬС",desc:"Стандартный энергетический бластер",price:0,color:"#45dfff"},{name:"ПЛАЗМА",desc:"Усиленный плазменный бластер",price:300,color:"#ff8b45"},
+{name:"НЕОН",desc:"Бластер с неоновым ядром",price:450,color:"#a67bff"},{name:"ГРОМ",desc:"Мощный энергетический излучатель",price:600,color:"#ffe16b"},
+{name:"СПЕКТР",desc:"Экспериментальная технология",price:800,color:"#72ffb2"}];
 const skins=[
- {name:"Стандарт",color:"#42dfff",price:0},
- {name:"Тёмная материя",color:"#b078ff",price:650},
- {name:"Красный импульс",color:"#ff536d",price:400},
- {name:"Золотой страж",color:"#ffd45d",price:700},
- {name:"Ледяной шторм",color:"#8deaff",price:500},
- {name:"Зелёный спектр",color:"#65ff9d",price:550},
- {name:"Космический свет",color:"#d28aff",price:850},
- {name:"Белый призрак",color:"#e8f5ff",price:900}
-];
-let data=JSON.parse(localStorage.getItem("heroArena32")||"null")||{
- credits:500,hero:0,weapon:0,skin:0,
- ownedHeroes:[0],ownedWeapons:[0],ownedSkins:[0]
-};
-function save(){
- localStorage.setItem("heroArena32",JSON.stringify(data));
- $("credits").textContent=data.credits;
-}
+{name:"Стандарт",color:"#42dfff",price:0},{name:"Тёмная материя",color:"#b078ff",price:650},
+{name:"Красный импульс",color:"#ff536d",price:400},{name:"Золотой страж",color:"#ffd45d",price:700},
+{name:"Ледяной шторм",color:"#8deaff",price:500},{name:"Зелёный спектр",color:"#65ff9d",price:550},
+{name:"Космический свет",color:"#d28aff",price:850},{name:"Белый призрак",color:"#e8f5ff",price:900}];
+let data=JSON.parse(localStorage.getItem("heroArena32")||"null")||{credits:500,hero:0,weapon:0,skin:0,ownedHeroes:[0],ownedWeapons:[0],ownedSkins:[0]};
+function save(){localStorage.setItem("heroArena32",JSON.stringify(data));$("credits").textContent=data.credits}
 save();
-
 function showTab(tab){
  let html="";
- if(tab==="home"){
-  html=`<div class="panel"><h2>Добро пожаловать на арену!</h2>
-  <p>Сражайся с тренировочными роботами, зарабатывай кредиты и открывай новые технологии.</p>
-  <p>Управление: левый джойстик — движение, правая сторона — обзор.</p>
-  <p>Твоя задача — набрать как можно больше очков!</p></div>`;
- }
- if(tab==="heroes"){
-  html='<div class="panel"><h2>ВЫБОР ГЕРОЯ</h2>';
-  heroes.forEach((h,i)=>{
-   let owned=data.ownedHeroes.includes(i);
-   html+=`<div class="item"><div><b style="color:${h.color}">${h.name}</b><small>${h.desc}</small></div>
-   <button onclick="heroAction(${i})">${owned?(data.hero===i?"ВЫБРАН":"ВЫБРАТЬ"):h.price+" ◆"}</button></div>`;
-  });
+ if(tab==="home")html=`<div class="panel"><h2>Добро пожаловать на арену!</h2><p>Сражайся с тренировочными роботами, зарабатывай кредиты и открывай новые технологии.</p><p>Управление: левый джойстик — движение, правая сторона — обзор.</p></div>`;
+ if(tab==="heroes"||tab==="weapons"||tab==="skins"){
+  let arr=tab==="heroes"?heroes:tab==="weapons"?weapons:skins;
+  let owned=tab==="heroes"?data.ownedHeroes:tab==="weapons"?data.ownedWeapons:data.ownedSkins;
+  let selected=tab==="heroes"?data.hero:tab==="weapons"?data.weapon:data.skin;
+  html=`<div class="panel"><h2>${tab==="heroes"?"ВЫБОР ГЕРОЯ":tab==="weapons"?"ЭНЕРГЕТИЧЕСКОЕ ОРУЖИЕ":"СКИНЫ"}</h2>`;
+  arr.forEach((v,i)=>{let yes=owned.includes(i);html+=`<div class="item"><div><b style="color:${v.color}">${v.name}</b><small>${v.desc||"Цвет брони персонажа"}</small></div><button onclick="${tab==="heroes"?"heroAction":tab==="weapons"?"weaponAction":"skinAction"}(${i})">${yes?(selected===i?(tab==="skins"?"НАДЕТ":"ВЫБРАН"):(tab==="skins"?"НАДЕТЬ":"ВЫБРАТЬ")):v.price+" ◆"}</button></div>`});
   html+="</div>";
  }
- if(tab==="weapons"){
-  html='<div class="panel"><h2>ЭНЕРГЕТИЧЕСКОЕ ОРУЖИЕ</h2>';
-  weapons.forEach((w,i)=>{
-   let owned=data.ownedWeapons.includes(i);
-   html+=`<div class="item"><div><b style="color:${w.color}">${w.name}</b><small>${w.desc}</small></div>
-   <button onclick="weaponAction(${i})">${owned?(data.weapon===i?"ВЫБРАН":"ВЫБРАТЬ"):w.price+" ◆"}</button></div>`;
-  });
-  html+="</div>";
- }
- if(tab==="skins"){
-  html='<div class="panel"><h2>СКИНЫ</h2>';
-  skins.forEach((s,i)=>{
-   let owned=data.ownedSkins.includes(i);
-   html+=`<div class="item"><div><b style="color:${s.color}">${s.name}</b><small>Цвет брони персонажа</small></div>
-   <button onclick="skinAction(${i})">${owned?(data.skin===i?"НАДЕТ":"НАДЕТЬ"):s.price+" ◆"}</button></div>`;
-  });
-  html+="</div>";
- }
- if(tab==="cases"){
-  html=`<div class="panel"><h2>КЕЙСЫ</h2><p>Стоимость открытия: 100 кредитов.</p>
-  <p>Внутри могут оказаться кредиты, новые скины или редкие награды.</p>
-  <button onclick="openCase()">ОТКРЫТЬ КЕЙС — 100 ◆</button>
-  <p id="caseResult"></p></div>`;
- }
- $("content").innerHTML=html;
- $("credits").textContent=data.credits;
+ if(tab==="cases")html=`<div class="panel"><h2>КЕЙСЫ</h2><p>Стоимость открытия: 100 кредитов.</p><p>Внутри могут оказаться кредиты или новые скины.</p><button onclick="openCase()">ОТКРЫТЬ КЕЙС — 100 ◆</button><p id="caseResult"></p></div>`;
+ $("content").innerHTML=html;$("credits").textContent=data.credits;
 }
-function heroAction(i){
- if(data.ownedHeroes.includes(i))data.hero=i;
- else if(data.credits>=heroes[i].price){
-  data.credits-=heroes[i].price;data.ownedHeroes.push(i);data.hero=i;
- }else alert("Недостаточно кредитов!");
- save();showTab("heroes");
+function action(kind,i){
+ let arr=kind==="hero"?heroes:kind==="weapon"?weapons:skins,owned=kind==="hero"?data.ownedHeroes:kind==="weapon"?data.ownedWeapons:data.ownedSkins,key=kind==="hero"?"hero":kind==="weapon"?"weapon":"skin";
+ if(owned.includes(i))data[key]=i;else if(data.credits>=arr[i].price){data.credits-=arr[i].price;owned.push(i);data[key]=i}else alert("Недостаточно кредитов!");
+ save();showTab(kind==="hero"?"heroes":kind==="weapon"?"weapons":"skins");
 }
-function weaponAction(i){
- if(data.ownedWeapons.includes(i))data.weapon=i;
- else if(data.credits>=weapons[i].price){
-  data.credits-=weapons[i].price;data.ownedWeapons.push(i);data.weapon=i;
- }else alert("Недостаточно кредитов!");
- save();showTab("weapons");
-}
-function skinAction(i){
- if(data.ownedSkins.includes(i))data.skin=i;
- else if(data.credits>=skins[i].price){
-  data.credits-=skins[i].price;data.ownedSkins.push(i);data.skin=i;
- }else alert("Недостаточно кредитов!");
- save();showTab("skins");
-}
+function heroAction(i){action("hero",i)}function weaponAction(i){action("weapon",i)}function skinAction(i){action("skin",i)}
 function openCase(){
- if(data.credits<100){alert("Недостаточно кредитов!");return}
- data.credits-=100;
- let available=skins.map((s,i)=>i).filter(i=>!data.ownedSkins.includes(i));
- let reward;
- if(available.length&&Math.random()<.55){
-  let i=available[Math.floor(Math.random()*available.length)];
-  data.ownedSkins.push(i);reward="Новый скин: "+skins[i].name+"!";
- }else{
-  let bonus=50+Math.floor(Math.random()*101);
-  data.credits+=bonus;reward="Ты получил "+bonus+" кредитов!";
- }
- save();showTab("cases");$("caseResult").textContent=reward;
+ if(data.credits<100){alert("Недостаточно кредитов!");return}data.credits-=100;
+ let a=skins.map((s,i)=>i).filter(i=>!data.ownedSkins.includes(i)),msg;
+ if(a.length&&Math.random()<.55){let i=a[Math.floor(Math.random()*a.length)];data.ownedSkins.push(i);msg="Новый скин: "+skins[i].name+"!"}
+ else{let bonus=50+Math.floor(Math.random()*101);data.credits+=bonus;msg="Ты получил "+bonus+" кредитов!"}
+ save();showTab("cases");$("caseResult").textContent=msg;
 }
 showTab("home");
-
-// ---------- ИГРОВОЙ ДВИЖОК ----------
-const canvas=$("view"),cx=canvas.getContext("2d");
-let W=0,H=0,raf=0,active=false;
-let player={x:3.5,y:3.5,a:0};
-let joyX=0,joyY=0,lookTouch=null,lastX=0;
-let enemies=[],score=0,ammo=20,reloadTimer=0;
-let recoil=0,walkTime=0,shotFlash=0;
-const map=[
-"111111111111",
-"100000000001",
-"101100110001",
-"100000000001",
-"100110000001",
-"100000110001",
-"101000000001",
-"100000000001",
-"100110010001",
-"100000000001",
-"111111111111"
-];
-function resize(){
- let d=Math.min(devicePixelRatio||1,2);
- W=innerWidth;H=innerHeight;
- canvas.width=Math.floor(W*d);canvas.height=Math.floor(H*d);
- cx.setTransform(d,0,0,d,0,0);
-}
+const canvas=$("view"),cx=canvas.getContext("2d");let W=0,H=0,raf=0,active=false;
+let player={x:3.5,y:3.5,a:0},joyX=0,joyY=0,joyId=null,lookId=null,lastX=0;
+let enemies=[],score=0,ammo=20,reloadTimer=0,recoil=0,walkTime=0,shotFlash=0,lastTime=0;
+const map=["111111111111","100000000001","101100110001","100000000001","100110000001","100000110001","101000000001","100000000001","100110010001","100000000001","111111111111"];
+function resize(){let d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*d);canvas.height=Math.floor(H*d);cx.setTransform(d,0,0,d,0,0)}
 window.addEventListener("resize",resize);
-function wall(x,y){
- let mx=Math.floor(x),my=Math.floor(y);
- return !map[my]||map[my][mx]!=="0";
-}
+function wall(x,y){let mx=Math.floor(x),my=Math.floor(y);return !map[my]||map[my][mx]!=="0"}
 function startGame(){
- $("menu").style.display="none";$("game").style.display="block";
- resize();active=true;
- player={x:3.5,y:3.5,a:0};score=0;ammo=20;
- enemies=[];
- for(let i=0;i<7;i++){
-  let x=2+Math.random()*7,y=2+Math.random()*7;
-  if(!wall(x,y))enemies.push({x,y,hp:2,phase:Math.random()*6});
- }
- cancelAnimationFrame(raf);
- loop();
+ $("menu").style.display="none";$("game").style.display="block";resize();active=true;
+ player={x:3.5,y:3.5,a:0};score=0;ammo=20;enemies=[];
+ for(let i=0;i<7;i++){let x=2+Math.random()*7,y=2+Math.random()*7;if(!wall(x,y))enemies.push({x,y,hp:2,phase:Math.random()*6})}
+ cancelAnimationFrame(raf);lastTime=0;loop();
  if($("game").requestFullscreen)$("game").requestFullscreen().catch(()=>{});
  try{screen.orientation.lock("landscape").catch(()=>{})}catch(e){}
 }
-function endGame(){
- active=false;cancelAnimationFrame(raf);
- $("game").style.display="none";$("menu").style.display="block";
- document.exitFullscreen?.().catch?.(()=>{});
- data.credits+=Math.min(150,score*2);
- save();showTab("home");
-}
-function move(dx,dy){
- let nx=player.x+dx,ny=player.y+dy;
- if(!wall(nx,player.y))player.x=nx;
- if(!wall(player.x,ny))player.y=ny;
-}
-function reloadGun(){
- if(reloadTimer>0||ammo===20)return;
- reloadTimer=1.1;
-}
+function endGame(){active=false;cancelAnimationFrame(raf);$("game").style.display="none";$("menu").style.display="block";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});data.credits+=Math.min(150,score*2);save();showTab("home")}
+function move(dx,dy){let nx=player.x+dx,ny=player.y+dy;if(!wall(nx,player.y))player.x=nx;if(!wall(player.x,ny))player.y=ny}
+function reloadGun(){if(reloadTimer>0||ammo===20)return;reloadTimer=1.1}
 function shoot(){
- if(!active||reloadTimer>0||ammo<=0)return;
- ammo--;recoil=18;shotFlash=1;
+ if(!active||reloadTimer>0||ammo<=0)return;ammo--;recoil=18;shotFlash=1;
  let target=null,best=.13;
- for(let e of enemies){
-  let dx=e.x-player.x,dy=e.y-player.y;
-  let dist=Math.hypot(dx,dy);
-  let angle=Math.atan2(dy,dx)-player.a;
-  angle=Math.atan2(Math.sin(angle),Math.cos(angle));
-  if(Math.abs(angle)<best&&dist<9){best=Math.abs(angle);target=e}
- }
- if(target){
-  target.hp--;
-  if(target.hp<=0){
-   enemies.splice(enemies.indexOf(target),1);score+=10;
-   if(enemies.length<7){
-    let x=2+Math.random()*7,y=2+Math.random()*7;
-    if(!wall(x,y))enemies.push({x,y,hp:2,phase:Math.random()*6});
-   }
-  }
- }
-}
-function drawWorld(){
- let fov=Math.PI/3,strip=3;
- cx.fillStyle="#10243a";cx.fillRect(0,0,W,H/2);
- let sky=cx.createLinearGradient(0,0,0,H/2);
- sky.addColorStop(0,"#081525");sky.addColorStop(1,"#214c67");
- cx.fillStyle=sky;cx.fillRect(0,0,W,H/2);
- let floor=cx.createLinearGradient(0,H/2,0,H);
- floor.addColorStop(0,"#243c4c");floor.addColorStop(1,"#080f1b");
- cx.fillStyle=floor;cx.fillRect(0,H/2,W,H/2);
- let depth=[];
- for(let x=0;x<W;x+=strip){
-  let angle=player.a+(x/W-.5)*fov;
-  let sin=Math.sin(angle),cos=Math.cos(angle);
-  let dist=.05,hit=false;
-  while(dist<15){
-   let px=player.x+cos*dist,py=player.y+sin*dist;
-   if(wall(px,py)){hit=true;break}
-   dist+=.035;
-  }
-  let corrected=dist*Math.cos(angle-player.a);
-  depth[Math.floor(x/strip)]=corrected;
-  let height=Math.min(H*1.5,H/(corrected+.01));
-  let shade=Math.max(25,190-corrected*17);
-  let side=(Math.floor(player.x+cos*dist)+Math.floor(player.y+sin*dist))%2;
-  cx.fillStyle=`rgb(${shade*.45},${shade*.75},${shade})`;
-  cx.fillRect(x,H/2-height/2,strip+1,height);
-  cx.fillStyle=side?"#51c6ed":"#a1efff";
-  cx.globalAlpha=.12;
-  cx.fillRect(x,H/2-height/2,strip+1,3);
-  cx.globalAlpha=1;
-  if(hit){
-   cx.fillStyle="#07101b";cx.fillRect(x,H/2+height/2-3,strip+1,3);
-  }
- }
- drawEnemies(depth,strip,fov);
- drawPlayerHands();
+ for(let e of enemies){let dx=e.x-player.x,dy=e.y-player.y,dist=Math.hypot(dx,dy),a=Math.atan2(dy,dx)-player.a;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<best&&dist<9){best=Math.abs(a);target=e}}
+ if(target){target.hp--;if(target.hp<=0){enemies.splice(enemies.indexOf(target),1);score+=10;let x=2+Math.random()*7,y=2+Math.random()*7;if(!wall(x,y))enemies.push({x,y,hp:2,phase:Math.random()*6})}}
 }
 function drawEnemies(depth,strip,fov){
- let list=enemies.map(e=>{
-  let dx=e.x-player.x,dy=e.y-player.y;
-  let dist=Math.hypot(dx,dy);
-  let angle=Math.atan2(dy,dx)-player.a;
-  angle=Math.atan2(Math.sin(angle),Math.cos(angle));
-  return {e,dist,angle};
- }).sort((a,b)=>b.dist-a.dist);
- for(let item of list){
-  let {e,dist,angle}=item;
-  if(Math.abs(angle)>fov*.7||dist<.1)continue;
-  let sx=W/2+Math.tan(angle)/(Math.tan(fov/2))*W/2;
-  let size=Math.min(H*.8,H/(dist+.1)*.65);
-  let col=Math.floor(sx/strip);
-  if(depth[col]!==undefined&&depth[col]<dist-.2)continue;
-  let y=H/2-size*.48+Math.sin(performance.now()/300+e.phase)*3;
-  cx.save();cx.translate(sx,y);
-  let c="#ff657d";
-  cx.shadowColor=c;cx.shadowBlur=15;
-  cx.fillStyle="#152d40";cx.strokeStyle=c;cx.lineWidth=3;
-  cx.beginPath();cx.roundRect(-size*.25,-size*.42,size*.5,size*.72,12);cx.fill();cx.stroke();
-  cx.fillStyle="#243e52";
-  cx.beginPath();cx.roundRect(-size*.3,-size*.75,size*.6,size*.36,9);cx.fill();cx.stroke();
-  cx.fillStyle=c;
-  cx.fillRect(-size*.17,-size*.62,size*.12,size*.05);
-  cx.fillRect(size*.05,-size*.62,size*.12,size*.05);
-  cx.shadowBlur=0;
-  cx.fillStyle="#405b70";
-  cx.fillRect(-size*.36,size*.05,size*.16,size*.35);
-  cx.fillRect(size*.2,size*.05,size*.16,size*.35);
-  cx.restore();
+ let list=enemies.map(e=>{let dx=e.x-player.x,dy=e.y-player.y,dist=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)-player.a;angle=Math.atan2(Math.sin(angle),Math.cos(angle));return{e,dist,angle}}).sort((a,b)=>b.dist-a.dist);
+ for(let q of list){let {e,dist,angle}=q;if(Math.abs(angle)>fov*.7||dist<.1)continue;let sx=W/2+Math.tan(angle)/Math.tan(fov/2)*W/2,size=Math.min(H*.8,H/(dist+.1)*.65),col=Math.floor(sx/strip);if(depth[col]!==undefined&&depth[col]<dist-.2)continue;
+  let y=H/2-size*.25+Math.sin(performance.now()/650+e.phase)*0.7;cx.save();cx.translate(sx,y);cx.shadowColor="#ff657d";cx.shadowBlur=15;cx.fillStyle="#152d40";cx.strokeStyle="#ff657d";cx.lineWidth=3;
+  cx.beginPath();cx.roundRect(-size*.25,-size*.42,size*.5,size*.72,12);cx.fill();cx.stroke();cx.fillStyle="#243e52";cx.beginPath();cx.roundRect(-size*.3,-size*.75,size*.6,size*.36,9);cx.fill();cx.stroke();cx.fillStyle="#ff657d";cx.fillRect(-size*.17,-size*.62,size*.12,size*.05);cx.fillRect(size*.05,-size*.62,size*.12,size*.05);cx.shadowBlur=0;cx.fillStyle="#405b70";cx.fillRect(-size*.36,size*.05,size*.16,size*.35);cx.fillRect(size*.2,size*.05,size*.16,size*.35);cx.restore();
  }
 }
 function drawArm(x,y,side,color,bob){
- cx.save();
- cx.translate(x,y+bob);
- cx.rotate(side*.16);
- let g=cx.createLinearGradient(-35,0,35,0);
- g.addColorStop(0,"#101a2b");g.addColorStop(.5,"#58748b");g.addColorStop(1,"#101a2b");
- cx.fillStyle=g;cx.strokeStyle=color;cx.lineWidth=3;
- cx.beginPath();
- cx.moveTo(-25,65);cx.lineTo(-38,-5);cx.lineTo(-25,-65);
- cx.lineTo(22,-72);cx.lineTo(38,-5);cx.lineTo(25,65);
- cx.closePath();cx.fill();cx.stroke();
- cx.shadowColor=color;cx.shadowBlur=12;
- cx.fillStyle=color;cx.fillRect(-22,-45,44,5);
- cx.fillRect(-18,10,36,4);
- cx.shadowBlur=0;
- cx.fillStyle="#1a2c3d";
- cx.beginPath();cx.roundRect(-29,48,58,50,13);cx.fill();cx.stroke();
- for(let i=0;i<4;i++){
-  cx.fillStyle="#58758a";
-  cx.beginPath();cx.roundRect(-27+i*14,75,12,29,6);cx.fill();cx.stroke();
- }
- cx.restore();
+ cx.save();cx.translate(x,y+bob);cx.rotate(side*.16);let g=cx.createLinearGradient(-35,0,35,0);g.addColorStop(0,"#101a2b");g.addColorStop(.5,"#58748b");g.addColorStop(1,"#101a2b");cx.fillStyle=g;cx.strokeStyle=color;cx.lineWidth=3;
+ cx.beginPath();cx.moveTo(-25,65);cx.lineTo(-38,-5);cx.lineTo(-25,-65);cx.lineTo(22,-72);cx.lineTo(38,-5);cx.lineTo(25,65);cx.closePath();cx.fill();cx.stroke();
+ cx.shadowColor=color;cx.shadowBlur=12;cx.fillStyle=color;cx.fillRect(-22,-45,44,5);cx.fillRect(-18,10,36,4);cx.shadowBlur=0;cx.fillStyle="#1a2c3d";cx.beginPath();cx.roundRect(-29,48,58,50,13);cx.fill();cx.stroke();
+ for(let i=0;i<4;i++){cx.fillStyle="#58758a";cx.beginPath();cx.roundRect(-27+i*14,75,12,29,6);cx.fill();cx.stroke()}cx.restore();
 }
 function drawPlayerHands(){
- let color=skins[data.skin].color;
- let bob=Math.sin(walkTime)*4;
- let baseY=H*.91;
- cx.save();
- // Предплечья в нижней части экрана
- drawArm(W*.31,baseY, -1,color,bob);
- drawArm(W*.69,baseY,1,color,-bob);
- // Центральный энергетический бластер
- cx.save();
- cx.translate(W*.5,H*.83+recoil);
- cx.rotate(-.025);
- let gunColor=weapons[data.weapon].color;
- cx.shadowColor=gunColor;cx.shadowBlur=18;
- cx.fillStyle="#14283b";cx.strokeStyle=gunColor;cx.lineWidth=3;
- cx.beginPath();
- cx.moveTo(-34,30);cx.lineTo(-27,-65);cx.lineTo(-17,-100);
- cx.lineTo(17,-100);cx.lineTo(27,-65);cx.lineTo(34,30);
- cx.closePath();cx.fill();cx.stroke();
- cx.fillStyle=gunColor;
- cx.fillRect(-8,-100,16,48);
- cx.fillRect(-22,-62,44,7);
- cx.shadowBlur=0;
- cx.fillStyle="#385a70";
- cx.fillRect(-15,-35,30,45);
- cx.restore();
- // Прицел
- cx.strokeStyle="#b8f5ff";cx.globalAlpha=.75;cx.lineWidth=2;
- cx.beginPath();cx.arc(W/2,H/2,5,0,Math.PI*2);cx.stroke();
- cx.beginPath();cx.moveTo(W/2-12,H/2);cx.lineTo(W/2-6,H/2);cx.moveTo(W/2+6,H/2);cx.lineTo(W/2+12,H/2);cx.stroke();
- cx.restore();
- recoil*=.78;if(recoil<.1)recoil=0;
- if(shotFlash>0){
-  cx.fillStyle=`rgba(80,220,255,${shotFlash*.18})`;
-  cx.fillRect(0,0,W,H);shotFlash*=.65;
- }
+ let color=skins[data.skin].color,bob=Math.sin(walkTime)*4,baseY=H*.91;cx.save();
+ drawArm(W*.31,baseY,-1,color,bob);drawArm(W*.69,baseY,1,color,-bob);
+ cx.save();cx.translate(W*.5,H*.83+recoil);cx.rotate(-.025);let gunColor=weapons[data.weapon].color;cx.shadowColor=gunColor;cx.shadowBlur=18;cx.fillStyle="#14283b";cx.strokeStyle=gunColor;cx.lineWidth=3;
+ cx.beginPath();cx.moveTo(-34,30);cx.lineTo(-27,-65);cx.lineTo(-17,-100);cx.lineTo(17,-100);cx.lineTo(27,-65);cx.lineTo(34,30);cx.closePath();cx.fill();cx.stroke();cx.fillStyle=gunColor;cx.fillRect(-8,-100,16,48);cx.fillRect(-22,-62,44,7);cx.shadowBlur=0;cx.fillStyle="#385a70";cx.fillRect(-15,-35,30,45);cx.restore();
+ cx.strokeStyle="#b8f5ff";cx.globalAlpha=.75;cx.lineWidth=2;cx.beginPath();cx.arc(W/2,H/2,5,0,Math.PI*2);cx.stroke();cx.beginPath();cx.moveTo(W/2-12,H/2);cx.lineTo(W/2-6,H/2);cx.moveTo(W/2+6,H/2);cx.lineTo(W/2+12,H/2);cx.stroke();cx.restore();
+ recoil*=.78;if(recoil<.1)recoil=0;if(shotFlash>0){cx.fillStyle=`rgba(80,220,255,${shotFlash*.18})`;cx.fillRect(0,0,W,H);shotFlash*=.65}
 }
-let lastTime=0;
+function drawWorld(){
+ let fov=Math.PI/3,strip=3;let sky=cx.createLinearGradient(0,0,0,H/2);sky.addColorStop(0,"#081525");sky.addColorStop(1,"#214c67");cx.fillStyle=sky;cx.fillRect(0,0,W,H/2);
+ let floor=cx.createLinearGradient(0,H/2,0,H);floor.addColorStop(0,"#243c4c");floor.addColorStop(1,"#080f1b");cx.fillStyle=floor;cx.fillRect(0,H/2,W,H/2);let depth=[];
+ for(let x=0;x<W;x+=strip){let angle=player.a+(x/W-.5)*fov,sin=Math.sin(angle),cos=Math.cos(angle),dist=.05;while(dist<15&&!wall(player.x+cos*dist,player.y+sin*dist))dist+=.035;let corrected=dist*Math.cos(angle-player.a);depth[Math.floor(x/strip)]=corrected;let height=Math.min(H*1.5,H/(corrected+.01)),shade=Math.max(25,190-corrected*17),side=(Math.floor(player.x+cos*dist)+Math.floor(player.y+sin*dist))%2;cx.fillStyle=`rgb(${shade*.45},${shade*.75},${shade})`;cx.fillRect(x,H/2-height/2,strip+1,height);cx.fillStyle=side?"#51c6ed":"#a1efff";cx.globalAlpha=.12;cx.fillRect(x,H/2-height/2,strip+1,3);cx.globalAlpha=1}
+ drawEnemies(depth,strip,fov);drawPlayerHands();
+}
 function loop(time=0){
- if(!active)return;
- let dt=Math.min((time-lastTime)/1000,.04)||.016;
- lastTime=time;
- if(reloadTimer>0){
-  reloadTimer-=dt;
-  if(reloadTimer<=0)ammo=20;
- }
- let speed=2.6*dt;
- if(Math.abs(joyX)+Math.abs(joyY)>.05){
-  let forward=-joyY*speed,side=joyX*speed;
-  move(Math.cos(player.a)*forward-Math.sin(player.a)*side,
-       Math.sin(player.a)*forward+Math.cos(player.a)*side);
-  walkTime+=dt*9;
- }
- // Враги медленно приближаются
- for(let e of enemies){
-  let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy);
-  if(d>1.3){
-   let nx=e.x+dx/d*dt*.22,ny=e.y+dy/d*dt*.22;
-   if(!wall(nx,e.y))e.x=nx;
-   if(!wall(e.x,ny))e.y=ny;
-  }
- }
- drawWorld();
- $("ammo").textContent=reloadTimer>0?"ЗАРЯДКА...":"ЭНЕРГИЯ: "+ammo+" / 20";
- $("topHud").firstElementChild.textContent="ОЧКИ: "+score+"   🤖 "+enemies.length;
- raf=requestAnimationFrame(loop);
+ if(!active)return;let dt=Math.min((time-lastTime)/1000,.04)||.016;lastTime=time;
+ if(reloadTimer>0){reloadTimer-=dt;if(reloadTimer<=0)ammo=20}
+ let speed=2.6*dt;if(Math.abs(joyX)+Math.abs(joyY)>.05){let forward=-joyY*speed,side=joyX*speed;move(Math.cos(player.a)*forward-Math.sin(player.a)*side,Math.sin(player.a)*forward+Math.cos(player.a)*side);walkTime+=dt*9}
+ for(let e of enemies){let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy);if(d>1.3){let nx=e.x+dx/d*dt*.22,ny=e.y+dy/d*dt*.22;if(!wall(nx,e.y))e.x=nx;if(!wall(e.x,ny))e.y=ny}}
+ drawWorld();$("ammo").textContent=reloadTimer>0?"ЗАРЯДКА...":"ЭНЕРГИЯ: "+ammo+" / 20";$("topHud").firstElementChild.textContent="ОЧКИ: "+score+"   РОБОТЫ: "+enemies.length;raf=requestAnimationFrame(loop);
 }
-
-// ---------- УПРАВЛЕНИЕ ----------
 const leftArea=$("leftArea"),lookArea=$("lookArea"),knob=$("joyKnob");
-let joyId=null,lookId=null;
-function setJoy(e){
- let r=$("joyBase").getBoundingClientRect();
- let dx=e.clientX-(r.left+r.width/2);
- let dy=e.clientY-(r.top+r.height/2);
- let len=Math.hypot(dx,dy),max=42;
- if(len>max){dx=dx/len*max;dy=dy/len*max}
- joyX=dx/max;joyY=dy/max;
- knob.style.transform=`translate(${dx}px,${dy}px)`;
-}
-leftArea.addEventListener("pointerdown",e=>{
- joyId=e.pointerId;leftArea.setPointerCapture(joyId);setJoy(e);
-});
-leftArea.addEventListener("pointermove",e=>{
- if(e.pointerId===joyId)setJoy(e);
-});
-function stopJoy(){
- joyId=null;joyX=0;joyY=0;knob.style.transform="translate(0,0)";
-}
-leftArea.addEventListener("pointerup",stopJoy);
-leftArea.addEventListener("pointercancel",stopJoy);
-lookArea.addEventListener("pointerdown",e=>{
- lookId=e.pointerId;lastX=e.clientX;
- lookArea.setPointerCapture(lookId);
-});
-lookArea.addEventListener("pointermove",e=>{
- if(e.pointerId===lookId){
-  let dx=e.clientX-lastX;lastX=e.clientX;
-  player.a+=dx*.006;
- }
-});
-function stopLook(){lookId=null}
-lookArea.addEventListener("pointerup",stopLook);
-lookArea.addEventListener("pointercancel",stopLook);
-$("fire").addEventListener("pointerdown",e=>{e.preventDefault();shoot()});
-$("fire").addEventListener("contextmenu",e=>e.preventDefault());
-
-// Управление клавиатурой для компьютера
-let keys={};
-window.addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(e.key===" ")shoot()});
-window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
-function keyboardLoop(){
- if(active){
-  if(keys.w||keys.arrowup)move(Math.cos(player.a)*.07,Math.sin(player.a)*.07);
-  if(keys.s||keys.arrowdown)move(-Math.cos(player.a)*.07,-Math.sin(player.a)*.07);
-  if(keys.a||keys.arrowleft)player.a-=.045;
-  if(keys.d||keys.arrowright)player.a+=.045;
- }
- requestAnimationFrame(keyboardLoop);
-}
-keyboardLoop();
+function setJoy(e){let r=$("joyBase").getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),max=42;if(len>max){dx=dx/len*max;dy=dy/len*max}joyX=dx/max;joyY=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`}
+leftArea.addEventListener("pointerdown",e=>{joyId=e.pointerId;leftArea.setPointerCapture(joyId);setJoy(e)});
+leftArea.addEventListener("pointermove",e=>{if(e.pointerId===joyId)setJoy(e)});
+function stopJoy(){joyId=null;joyX=0;joyY=0;knob.style.transform="translate(0,0)"}
+leftArea.addEventListener("pointerup",stopJoy);leftArea.addEventListener("pointercancel",stopJoy);
+lookArea.addEventListener("pointerdown",e=>{lookId=e.pointerId;lastX=e.clientX;lookArea.setPointerCapture(lookId)});
+lookArea.addEventListener("pointermove",e=>{if(e.pointerId===lookId){let dx=e.clientX-lastX;lastX=e.clientX;player.a+=dx*.006}});
+function stopLook(){lookId=null}lookArea.addEventListener("pointerup",stopLook);lookArea.addEventListener("pointercancel",stopLook);
+$("fire").addEventListener("pointerdown",e=>{e.preventDefault();shoot()});$("fire").addEventListener("contextmenu",e=>e.preventDefault());
+let keys={};window.addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(e.key===" ")shoot()});window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+function keyboardLoop(){if(active){if(keys.w||keys.arrowup)move(Math.cos(player.a)*.07,Math.sin(player.a)*.07);if(keys.s||keys.arrowdown)move(-Math.cos(player.a)*.07,-Math.sin(player.a)*.07);if(keys.a||keys.arrowleft)player.a-=.045;if(keys.d||keys.arrowright)player.a+=.045}requestAnimationFrame(keyboardLoop)}keyboardLoop();
 </script>
 </body>
 </html>
