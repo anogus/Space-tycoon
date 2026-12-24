@@ -1,43 +1,32 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d20">
-<title>SPACE TYCOON</title>
-<style>
-:root{color-scheme:dark;--bg:#080d20;--panel:#111a35;--line:#26345f;--cyan:#62e7ff;--gold:#ffd36b;--muted:#a9b7dc}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#20366b 0,#080d20 55%);color:#f4f7ff;font:16px system-ui,Arial,sans-serif;min-height:100vh}header{text-align:center;padding:24px 14px 12px}h1{margin:0;color:var(--cyan);font-size:clamp(28px,7vw,46px);letter-spacing:3px;text-shadow:0 0 20px #36cfff66}header p{margin:6px 0;color:var(--muted)}main{width:min(920px,100%);margin:auto;padding:12px;display:grid;gap:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel{background:#111a35eF;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 28px #0003}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:clamp(18px,4vw,25px);color:var(--gold)}.panel h2{margin:0 0 10px;font-size:19px;color:var(--cyan)}.planet{height:150px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#1c3160,#0a1026 70%);border-radius:12px}.planet:before{content:"";width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#a7f1ff,#3479ba 48%,#142c63 75%);box-shadow:0 0 35px #43caff88}.planet:after{content:"";position:absolute;width:175px;height:44px;border:5px solid #d5c7ff99;border-radius:50%;transform:rotate(-18deg)}.planet span{position:absolute;bottom:10px;color:#c5d5ff;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.item{background:#0b1430;border:1px solid #293963;border-radius:11px;padding:12px}.item b{display:block;margin-bottom:4px}.item p{margin:0 0 10px;color:var(--muted);font-size:13px;min-height:34px}.item button, .actions button{width:100%;border:0;border-radius:9px;padding:11px;background:linear-gradient(90deg,#1778ad,#2655a9);color:white;font-weight:700;font-size:14px}.item button:disabled{opacity:.45}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto;flex:1;background:#29365f}.notice{color:var(--muted);font-size:13px;text-align:center;padding:4px}@media(max-width:420px){.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px 7px}.grid{grid-template-columns:1fr}.item p{min-height:0}}
-</style>
-</head>
-<body>
-<header><h1>SPACE TYCOON</h1><p>Построй свою космическую империю</p></header>
-<main>
-<section class="stats">
- <div class="stat"><small>КРЕДИТЫ</small><strong id="credits">10 000</strong></div>
- <div class="stat"><small>ЭНЕРГИЯ</small><strong id="energy">20</strong></div>
- <div class="stat"><small>ДОХОД / СЕК</small><strong id="income">0</strong></div>
-</section>
-<section class="panel"><h2>🌌 Твоя колония</h2><div class="planet"><span id="level">Колония · уровень 1</span></div></section>
-<section class="panel"><h2>🏗️ Строительство</h2><div class="grid">
- <div class="item"><b>☀️ Солнечная станция</b><p>Производит энергию для колонии.</p><button id="solarBtn" onclick="buy('solar')">Построить · 1 500</button></div>
- <div class="item"><b>⛏️ Автоматическая шахта</b><p>Приносит 8 кредитов каждую секунду.</p><button id="mineBtn" onclick="buy('mine')">Построить · 2 500</button></div>
- <div class="item"><b>🏠 Жилой модуль</b><p>Увеличивает уровень и доход колонии.</p><button id="homeBtn" onclick="buy('home')">Построить · 3 000</button></div>
- <div class="item"><b>🛰️ Исследовательский зонд</b><p>Открывает новые возможности и награду.</p><button id="probeBtn" onclick="buy('probe')">Запустить · 4 000</button></div>
-</div></section>
-<section class="panel"><h2>📡 Управление</h2><div class="actions"><button onclick="save(true)">Сохранить</button><button onclick="expedition()">Отправить экспедицию</button><button onclick="resetGame()">Начать заново</button></div></section>
-<div class="notice" id="message">Добро пожаловать, командир! Построй первую станцию.</div>
-</main>
-<script>
-const initial={credits:10000,energy:20,solar:0,mine:0,home:0,probe:0,expeditions:0};let game={...initial};
-const costs={solar:1500,mine:2500,home:3000,probe:4000};
-function income(){return game.mine*8+game.home*3+game.probe*2}
-function fmt(n){return Math.floor(n).toLocaleString('ru-RU')}
-function say(t){document.getElementById('message').textContent=t}
-function render(){document.getElementById('credits').textContent=fmt(game.credits);document.getElementById('energy').textContent=fmt(game.energy);document.getElementById('income').textContent=fmt(income());document.getElementById('level').textContent='Колония · уровень '+(1+game.home+Math.floor(game.probe/2));for(const k of Object.keys(costs)){const b=document.getElementById(k+'Btn');b.disabled=game.credits<costs[k];const names={solar:'Построить',mine:'Построить',home:'Построить',probe:'Запустить'};b.textContent=names[k]+' · '+fmt(costs[k])} }
-function buy(k){let cost=costs[k];if(game.credits<cost){say('Недостаточно кредитов!');return}if(k==='solar'&&game.energy<0){say('Не хватает энергии.');return}game.credits-=cost;game[k]++;if(k==='solar')game.energy+=15;say(({solar:'Солнечная станция построена!',mine:'Шахта запущена! Доход увеличен.',home:'Жилой модуль готов!',probe:'Зонд отправлен исследовать космос!'})[k]);save(false);render()}
-function expedition(){if(game.energy<10){say('Нужно минимум 10 энергии для экспедиции. Построй солнечную станцию.');return}game.energy-=10;game.expeditions++;let reward=1000+Math.floor(Math.random()*2501);game.credits+=reward;say('Экспедиция вернулась! Найдено '+fmt(reward)+' кредитов.');save(false);render()}
-function save(show){try{localStorage.setItem('spaceTycoonSave',JSON.stringify(game));if(show)say('Прогресс сохранён на этом устройстве.')}catch(e){if(show)say('Браузер не разрешил сохранить прогресс.')}}
-function load(){try{const d=JSON.parse(localStorage.getItem('spaceTycoonSave'));if(d&&typeof d.credits==='number')game={...initial,...d}}catch(e){}render()}
-function resetGame(){if(confirm('Точно начать игру заново? Весь сохранённый прогресс удалится.')){game={...initial};save(false);render();say('Новая колония создана!')}}
-setInterval(()=>{game.credits+=income();game.energy+=game.solar*.2;render()},1000);load();
-</script>
-</body></html>
+const CACHE_NAME = "space-tycoon-v1";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys.filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    fetch(event.request).catch(() => caches.match(event.request))
+  );
+});
