@@ -1,0 +1,11 @@
+{
+  "name": "SPACE TYCOON",
+  "short_name": "SPACE TYCOON",
+  "description": "Космическая игра-симулятор",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050816",
+  "theme_color": "#050816"
+}
