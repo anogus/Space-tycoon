@@ -1,32 +1,171 @@
-const CACHE_NAME = "space-tycoon-v1";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json"
-];
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d20">
+<link rel="manifest" href="./manifest.json">
+<title>SPACE TYCOON</title>
+<style>
+:root{color-scheme:dark;--bg:#080d20;--panel:#111a35;--line:#26345f;--cyan:#62e7ff;--gold:#ffd36b;--muted:#a9b7dc}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#20366b 0,#080d20 55%);color:#f4f7ff;font:16px system-ui,Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:24px 14px 12px}
+h1{margin:0;color:var(--cyan);font-size:clamp(28px,7vw,46px);letter-spacing:3px;text-shadow:0 0 20px #36cfff66}
+header p{margin:6px 0;color:var(--muted)}
+main{width:min(920px,100%);margin:auto;padding:12px;display:grid;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat,.panel{background:#111a35ef;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 28px #0003}
+.stat b{display:block;color:var(--gold);font-size:20px}
+.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:19px;margin:0 0 12px;color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+button{border:1px solid #3c6095;border-radius:10px;background:#1a2c54;color:white;padding:12px;font:inherit;cursor:pointer}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45}
+button small{display:block;color:#b9c9e8;margin-top:4px}
+.actions{display:grid;gap:8px}
+.log{font-size:13px;color:#c5d3f0;line-height:1.6;max-height:150px;overflow:auto}
+.muted{color:var(--muted);font-size:13px}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>SPACE TYCOON</h1>
+<p>Построй свою космическую империю</p>
+</header>
+<main>
+<section class="stats">
+<div class="stat"><span>КРЕДИТЫ</span><b id="money">10 000</b></div>
+<div class="stat"><span>ЭНЕРГИЯ</span><b id="energy">100</b></div>
+<div class="stat"><span>ДОХОД / СЕК</span><b id="income">0</b></div>
+</section>
 
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
-  );
-  self.skipWaiting();
-});
+<section class="panel">
+<h2>🏗️ Строительство</h2>
+<div class="grid">
+<button onclick="build('solar')">☀️ Солнечная станция<small>Цена: 1 000 · +5 энергии</small></button>
+<button onclick="build('mine')">⛏️ Космическая шахта<small>Цена: 2 000 · +10 дохода/сек</small></button>
+<button onclick="build('hab')">🏠 Жилой модуль<small>Цена: 1 500 · +5 дохода/сек</small></button>
+</div>
+</section>
 
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
-});
+<section class="panel">
+<h2>🚀 Экспедиции</h2>
+<p class="muted">Отправляй корабли исследовать дальние планеты и получать награды.</p>
+<button onclick="expedition()">Отправить экспедицию — 500 кредитов</button>
+</section>
 
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
-});
+<section class="panel">
+<h2>🏙️ Твоя колония</h2>
+<div id="buildings" class="muted">Пока ничего не построено.</div>
+</section>
+
+<section class="panel">
+<h2>🤖 Космический соперник</h2>
+<p id="rival">Соперник только начинает развитие...</p>
+</section>
+
+<section class="panel">
+<h2>📜 Журнал событий</h2>
+<div class="log" id="log">Добро пожаловать, командир! Твоя империя начинается с 10 000 кредитов.</div>
+</section>
+
+<section class="panel">
+<h2>💾 Сохранение</h2>
+<div class="actions">
+<button onclick="save()">Сохранить игру</button>
+<button onclick="resetGame()">Начать заново</button>
+</div>
+<p class="muted">Игра автоматически сохраняется на этом устройстве.</p>
+</section>
+</main>
+<footer>SPACE TYCOON · Исследуй. Строй. Развивайся.</footer>
+
+<script>
+let game = JSON.parse(localStorage.getItem("spaceTycoonSave") || "null") || {
+money:10000,energy:100,solar:0,mine:0,hab:0,income:0,rival:0
+};
+
+function log(message){
+ const box=document.getElementById("log");
+ box.innerHTML=message+"<br>"+box.innerHTML;
+}
+function update(){
+ document.getElementById("money").textContent=Math.floor(game.money).toLocaleString("ru-RU");
+ document.getElementById("energy").textContent=game.energy;
+ document.getElementById("income").textContent=game.income;
+ document.getElementById("buildings").innerHTML=
+ "☀️ Солнечные станции: "+game.solar+"<br>"+
+ "⛏️ Космические шахты: "+game.mine+"<br>"+
+ "🏠 Жилые модули: "+game.hab;
+ document.getElementById("rival").textContent=
+ "Уровень развития соперника: "+game.rival;
+}
+function build(type){
+ const costs={solar:1000,mine:2000,hab:1500};
+ if(game.money<costs[type]){
+ alert("Недостаточно кредитов!");
+ return;
+ }
+ game.money-=costs[type];
+ if(type==="solar"){
+ game.solar++;
+ game.energy+=5;
+ log("☀️ Построена солнечная станция!");
+ }
+ if(type==="mine"){
+ game.mine++;
+ game.income+=10;
+ log("⛏️ Построена космическая шахта!");
+ }
+ if(type==="hab"){
+ game.hab++;
+ game.income+=5;
+ log("🏠 Построен жилой модуль!");
+ }
+ update();
+ save();
+}
+function expedition(){
+ if(game.money<500){
+ alert("Недостаточно кредитов!");
+ return;
+ }
+ game.money-=500;
+ const reward=Math.floor(300+Math.random()*1500);
+ game.money+=reward;
+ log("🚀 Экспедиция вернулась! Награда: "+reward+" кредитов.");
+ update();
+ save();
+}
+function save(){
+ localStorage.setItem("spaceTycoonSave",JSON.stringify(game));
+ log("💾 Игра сохранена!");
+}
+function resetGame(){
+ if(confirm("Начать новую игру? Весь прогресс будет потерян.")){
+ localStorage.removeItem("spaceTycoonSave");
+ location.reload();
+ }
+}
+setInterval(()=>{
+ game.money+=game.income;
+ game.rival+=1;
+ update();
+ save();
+},1000);
+update();
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+ navigator.serviceWorker.register("./sw.js").catch(error=>{
+ console.error("Service worker registration failed:",error);
+ });
+ });
+}
+</script>
+</body>
+</html>
