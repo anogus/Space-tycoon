@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPACE TYCOON</title>
+<style>
+body{margin:0;background:#080e25;color:white;font-family:Arial;text-align:center;padding:15px}
+h1{color:#60dfff}
+.card{background:#17264a;padding:16px;margin:12px 0;border-radius:16px}
+button{background:#287eea;color:white;border:0;padding:13px;border-radius:10px;font-size:16px;margin:5px}
+button:disabled{opacity:.4}
+.stat{font-size:20px;color:#65e6a4}
+</style>
+</head>
+<body>
+<h1>🚀 SPACE TYCOON</h1>
+<p>Создай свою космическую империю!</p>
+<div class="card">
+<h2>🌌 Твоя база</h2>
+<p>💰 Кредиты: <b id="money">10000</b></p>
+<p>⚡ Энергия: <b id="energy">100</b>%</p>
+<p>📅 День: <b id="day">1</b></p>
+</div>
+<div class="card">
+<h2>🏗️ Строительство</h2>
+<p>☀️ Солнечная станция: <span id="solar">0</span></p>
+<button onclick="build('solar',2000)">Построить · 2000 ₡</button>
+<p>⛏️ Астероидная шахта: <span id="mine">0</span></p>
+<button onclick="build('mine',3500)">Построить · 3500 ₡</button>
+<p>🏠 Жилой модуль: <span id="home">0</span></p>
+<button onclick="build('home',2500)">Построить · 2500 ₡</button>
+</div>
+<div class="card">
+<h2>🪐 Экспедиции</h2>
+<button onclick="mission()">Отправить корабль · 4000 ₡</button>
+<p id="message">Станция готова!</p>
+</div>
+<div class="card">
+<h2>🤖 Империя ИИ</h2>
+<p>Мои кредиты: <b id="ai">10000</b></p>
+</div>
+<button onclick="nextTurn()">⏩ СЛЕДУЮЩИЙ ДЕНЬ</button>
+<script>
+let s=JSON.parse(localStorage.getItem('save'))||{
+money:10000,energy:100,day:1,solar:0,mine:0,home:0,ai:10000
+};
+function update(){
+for(let k of ['money','energy','day','solar','mine','home','ai'])
+document.getElementById(k).textContent=s[k];
+localStorage.setItem('save',JSON.stringify(s));
+}
+function build(k,c){
+if(s.money<c)return;
+s.money-=c;s[k]++;
+document.getElementById('message').textContent='🏗️ Постройка завершена!';
+update();
+}
+function mission(){
+if(s.money<4000)return;
+s.money-=4000;
+s.money+=5200;
+document.getElementById('message').textContent='🚀 Экспедиция вернулась! +5200 ₡';
+update();
+}
+function nextTurn(){
+s.day++;
+s.money+=500+s.mine*900+s.home*300;
+s.energy=Math.min(100,s.energy+s.solar*10);
+s.ai+=700;
+document.getElementById('message').textContent='Новый день! Доход получен.';
+update();
+}
+update();
+</script>
+</body>
+</html>
