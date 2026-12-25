@@ -1,11 +1,27 @@
+
 {
-  "name": "SPACE TYCOON",
-  "short_name": "SPACE TYCOON",
-  "description": "Космическая игра-симулятор",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/Space-tycoon/",
+  "name": "HERO ARENA",
+  "short_name": "HERO ARENA",
+  "description": "Mobile futuristic robot FPS game",
+  "start_url": "/Space-tycoon/",
+  "scope": "/Space-tycoon/",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#050816",
-  "theme_color": "#050816"
+  "background_color": "#07101e",
+  "theme_color": "#07101e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
