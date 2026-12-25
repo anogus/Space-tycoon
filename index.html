@@ -1,296 +1,571 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>HERO ARENA 3.3</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>HERO ARENA 3.8</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070d18;color:#eaf6ff;font-family:Arial,sans-serif;overflow:hidden}
-button{border:1px solid #347ba0;background:linear-gradient(135deg,#12334c,#0b1b2c);color:white;padding:12px 17px;border-radius:10px;font-weight:bold;cursor:pointer}
-button:active{transform:scale(.96)}
-#menu{height:100dvh;overflow-y:auto;padding:20px;background:radial-gradient(circle at 50% 0%,#17456b,#080e1a 65%)}
-.logo{text-align:center;font-size:38px;font-weight:1000;letter-spacing:4px;color:#65dfff;text-shadow:0 0 22px #00aaff;margin:20px 0 5px}
-.subtitle{text-align:center;color:#8daec6;margin-bottom:25px}
-.balance{text-align:center;color:#ffd76b;font-size:20px;margin:15px}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:15px auto;max-width:700px}
-.tabs button{font-size:12px;padding:10px}
-.panel{max-width:700px;margin:15px auto;padding:18px;border:1px solid #245477;border-radius:15px;background:#0b1b2dcc;box-shadow:0 0 25px #001c35}
-h2{text-align:center;color:#65dfff}
-.hero-grid,.weapon-grid,.skin-grid,.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.item{padding:14px;border:1px solid #28577a;border-radius:12px;background:#10283b;text-align:center}
-.item h3{margin:8px 0;color:#7ce2ff}
-.item p{font-size:13px;color:#a8c4d8}
-.price{color:#ffd76b;font-weight:bold}
-.item button{width:100%;margin-top:8px}
-.robot{font-size:48px;filter:drop-shadow(0 0 12px #00bfff)}
+html,body{margin:0;width:100%;height:100%;background:#07101e;color:white;font-family:Arial;overflow:hidden;touch-action:none}
+button{border:1px solid #4779a8;border-radius:12px;background:#17436c;color:white;padding:10px;font-weight:bold;touch-action:none}
+button:active{background:#2689db}
+header{height:48px;background:#0d1d32;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.logo{font-size:19px;color:#65c6ff;font-weight:900}
+#money{color:#ffd75a;font-weight:bold}
+nav{height:49px;display:flex;gap:4px;padding:5px;background:#10233b;position:relative;z-index:5}
+nav button{flex:1;padding:5px 2px;font-size:11px}
+nav button.active{background:#087bd3}
+.page{height:calc(100dvh - 97px);overflow:auto;padding:12px}
+.panel{background:#10233b;border:1px solid #294d70;border-radius:13px;padding:14px;margin-bottom:12px}
+h2{color:#69c5ff;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
+.item{background:#0b192c;border:1px solid #31516f;border-radius:12px;padding:12px;text-align:center}
+.item .pic{font-size:42px}
+.item p{font-size:12px;color:#b5cbe0;min-height:27px}
+.item button{width:100%;margin-top:5px}
 .hidden{display:none!important}
-#game{height:100dvh;background:#050a12;position:relative;overflow:hidden}
-#arena{position:absolute;inset:0;background:linear-gradient(#10283d 0%,#142b3c 55%,#263b42 56%,#101b25 100%)}
-#arena:before{content:"";position:absolute;left:0;right:0;top:55%;height:2px;background:#78dfff;box-shadow:0 0 20px #00bfff}
-.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;z-index:5;pointer-events:none}
-.hud span{background:#071522dd;border:1px solid #347ba0;padding:8px;border-radius:8px;font-size:12px}
-#player{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);font-size:85px;filter:drop-shadow(0 0 12px #00cfff)}
-#enemy{position:absolute;bottom:35%;left:50%;transform:translateX(-50%);font-size:65px;filter:drop-shadow(0 0 15px #ff3344)}
-#weaponView{position:absolute;bottom:0;right:0;font-size:80px;transform:rotate(-20deg);filter:drop-shadow(0 0 10px #66dfff)}
-#controls{position:absolute;bottom:15px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end;z-index:6}
-#controls button{min-width:60px;min-height:55px;background:#09233be8}
-#fire{background:#6b1720!important;border-color:#ff6572!important}
-#look{position:absolute;right:0;top:15%;width:48%;height:55%;z-index:3}
-#stick{display:flex;gap:5px}
-#message{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);font-size:22px;color:#fff;text-shadow:0 0 10px #00bfff;z-index:8;text-align:center}
-#rotate{display:none;position:absolute;inset:0;background:#07101d;z-index:20;align-items:center;justify-content:center;text-align:center;padding:25px}
-@media(orientation:portrait){#rotate{display:flex}}
-.case-spin{font-size:50px;text-align:center;min-height:90px;display:flex;align-items:center;justify-content:center;animation:spin 1s linear infinite}
-@keyframes spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
-@keyframes glow{0%,100%{filter:drop-shadow(0 0 5px #00bfff)}50%{filter:drop-shadow(0 0 22px #00bfff)}}
-@media(max-width:500px){.logo{font-size:30px}.panel{padding:12px}.item{padding:10px}}
+#battle{padding:0;overflow:hidden;position:relative;background:#050b13;touch-action:none}
+#screen{width:100%;height:100%;display:block;touch-action:none}
+#gameHud{position:absolute;inset:0;pointer-events:none;touch-action:none}
+.status{display:flex;justify-content:space-between;padding:8px;font-weight:bold;text-shadow:0 2px 4px black}
+.status span{background:#071526bb;border-radius:8px;padding:7px}
+#weaponLabel{position:absolute;bottom:115px;right:15px;text-shadow:0 2px 4px black;font-size:12px}
+#ammoLabel{position:absolute;bottom:92px;left:15px;text-shadow:0 2px 4px black}
+#left{
+ position:absolute;bottom:20px;left:18px;width:145px;height:145px;
+ border:2px solid #b5d9ff88;border-radius:50%;
+ background:radial-gradient(circle,#ffffff18,#ffffff08);
+ pointer-events:auto;touch-action:none;z-index:4;
+}
+#knob{
+ position:absolute;left:46px;top:46px;width:50px;height:50px;
+ border-radius:50%;border:2px solid #c9e9ff;
+ background:radial-gradient(circle at 35% 30%,#b8e7ff,#398ed0cc);
+ box-shadow:0 0 16px #42aaff88;pointer-events:none;
+}
+#look{
+ position:absolute;left:42%;right:0;top:65px;bottom:0;
+ pointer-events:auto;touch-action:none;z-index:2;
+}
+.controls{
+ position:absolute;bottom:17px;right:12px;display:flex;gap:7px;
+ align-items:end;pointer-events:auto;z-index:6;touch-action:none;
+}
+.controls button{
+ width:53px;height:55px;padding:3px;font-size:10px;
+ background:#163b5edb;box-shadow:0 3px 8px #0008;
+}
+.controls .fire{width:70px;height:70px;background:#a83232;border-radius:50%;font-size:13px}
+.controls .grenade{background:#87631c}
+.controls .jump{background:#28604c}
+#battleMessage{position:absolute;top:17%;width:100%;text-align:center;text-shadow:0 2px 4px black;font-weight:bold;pointer-events:none}
+#shopResult{color:#ffdc76;min-height:22px}
+#rotateScreen{
+ position:fixed;inset:0;z-index:100;background:linear-gradient(145deg,#07101e,#12365b);
+ display:none;align-items:center;justify-content:center;text-align:center;padding:25px;
+}
+#rotateScreen .rotateBox{max-width:330px}
+#rotateScreen .phone{font-size:75px;display:block;margin-bottom:20px;animation:turnPhone 1.8s infinite ease-in-out}
+#rotateScreen h2{color:#70caff}
+#rotateScreen p{color:#c4d9ed;line-height:1.5}
+@keyframes turnPhone{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+@media(max-width:500px){
+ #left{width:132px;height:132px;left:12px;bottom:16px}
+ #knob{left:40px;top:40px}
+ .controls{right:7px;gap:5px;bottom:15px}
+ .controls button{width:47px;height:51px;font-size:9px}
+ .controls .fire{width:62px;height:62px;font-size:12px}
+ #weaponLabel{bottom:100px}
+}
 </style>
 </head>
 <body>
-<div id="menu">
-<div class="logo">HERO ARENA</div>
-<div class="subtitle">TACTICAL ROBOT BATTLE • VERSION 3.3</div>
-<div class="balance">Кредиты: <span id="credits">500</span> ◆</div>
-<div class="tabs">
-<button onclick="showTab('home')">ГЛАВНАЯ</button>
-<button onclick="showTab('heroes')">ГЕРОИ</button>
-<button onclick="showTab('weapons')">ОРУЖИЕ</button>
-<button onclick="showTab('skins')">СКИНЫ</button>
-<button onclick="showTab('cases')">КЕЙСЫ</button>
-</div>
-<div id="home" class="panel">
-<h2>HERO ARENA</h2>
-<p style="text-align:center">Сражайся с роботами, зарабатывай кредиты и открывай новое оружие!</p>
-<div class="robot" style="text-align:center">🤖</div>
-<button style="display:block;margin:20px auto" onclick="startGame()">▶ ИГРАТЬ</button>
-</div>
-<div id="heroes" class="panel hidden">
-<h2>ГЕРОИ</h2>
-<div class="hero-grid">
-<div class="item"><div class="robot">🤖</div><h3>СТРАЖ</h3><p>Базовый робот</p><span class="price">Бесплатно</span></div>
-<div class="item"><div class="robot">🦾</div><h3>ТИТАН</h3><p>Тяжёлый боец</p><span class="price">1000 кредитов</span><button onclick="buyHero('titan',1000)">КУПИТЬ</button></div>
-<div class="item"><div class="robot">👾</div><h3>ФАНТОМ</h3><p>Быстрый робот</p><span class="price">1500 кредитов</span><button onclick="buyHero('phantom',1500)">КУПИТЬ</button></div>
-</div>
-</div>
-<div id="weapons" class="panel hidden">
-<h2>ОРУЖИЕ</h2>
-<div class="weapon-grid" id="weaponList"></div>
-</div>
-<div id="skins" class="panel hidden">
-<h2>СКИНЫ</h2>
-<div class="skin-grid">
-<div class="item"><div class="robot">🤖</div><h3>СТАНДАРТ</h3><p>Обычный скин</p><span class="price">Бесплатно</span></div>
-<div class="item"><div class="robot">🔵</div><h3>НЕОН</h3><p>Светящийся стиль</p><span class="price">300 кредитов</span><button onclick="buySkin('neon',300)">КУПИТЬ</button></div>
-<div class="item"><div class="robot">🔴</div><h3>ОГОНЬ</h3><p>Красный стиль</p><span class="price">500 кредитов</span><button onclick="buySkin('fire',500)">КУПИТЬ</button></div>
-</div>
-</div>
-<div id="cases" class="panel hidden">
-<h2>КЕЙСЫ</h2>
-<div class="case-grid">
-<div class="item"><div style="font-size:50px">📦</div><h3>КЕЙС СКИНОВ</h3><p>Случайный скин</p><span class="price">100 кредитов</span><button onclick="openSkinCase()">ОТКРЫТЬ</button></div>
-<div class="item"><div style="font-size:50px">🧰</div><h3>ОРУЖЕЙНЫЙ КЕЙС</h3><p>Случайное оружие или кредиты</p><span class="price">250 кредитов</span><button onclick="openWeaponCase()">ОТКРЫТЬ</button></div>
-</div>
-<div id="caseResult" class="item hidden" style="margin-top:15px">
-<div id="caseAnimation" class="case-spin">🎁</div>
-<h3 id="caseReward">Открытие кейса...</h3>
-</div>
-</div>
-</div>
 
-<div id="game" class="hidden">
-<div id="arena"></div>
-<div class="hud">
-<span>ЭНЕРГИЯ: <b id="energy">20</b> / 20</span>
-<span>УБИЙСТВА: <b id="kills">0</b></span>
-<span>КРЕДИТЫ: <b id="gameCredits">500</b></span>
-<button onclick="exitGame()" style="pointer-events:auto;padding:7px">ВЫЙТИ ✕</button>
+<header>
+ <div class="logo">⚡ HERO ARENA 3.8</div>
+ <div id="money">◆ 500</div>
+</header>
+
+<nav>
+ <button class="active" data-page="home">ГЛАВНАЯ</button>
+ <button data-page="heroes">ГЕРОИ</button>
+ <button data-page="weapons">ОРУЖИЕ</button>
+ <button data-page="skins">СКИНЫ</button>
+ <button data-page="cases">КЕЙСЫ</button>
+</nav>
+
+<section id="home" class="page">
+ <div class="panel">
+  <h2>TACTICAL ROBOT BATTLE</h2>
+  <p>Добро пожаловать на арену! Собирай оружие, открывай кейсы и сражайся с роботами.</p>
+  <button style="width:100%;padding:17px" onclick="startGame()">▶ ИГРАТЬ</button>
+ </div>
+ <div class="panel">
+  <h2>ТВОЙ ПРОФИЛЬ</h2>
+  <p>Герой: <b id="profileHero">Рекрут</b></p>
+  <p>Оружие: <b id="profileWeapon">Энерго-бластер</b></p>
+  <p>Победы: <b id="wins">0</b></p>
+  <p>Гранаты: <b id="grenadeCount">3</b></p>
+ </div>
+ <div class="panel">
+  <h2>УПРАВЛЕНИЕ</h2>
+  <p>Левый палец — движение джойстиком.</p>
+  <p>Правый палец — поворот камеры свайпом.</p>
+  <p>Кнопки справа — огонь, прыжок, граната и перезарядка.</p>
+ </div>
+</section>
+
+<section id="heroes" class="page hidden">
+ <div class="panel"><h2>🤖 ГЕРОИ</h2><div class="grid" id="heroList"></div></div>
+</section>
+
+<section id="weapons" class="page hidden">
+ <div class="panel"><h2>🔫 ОРУЖЕЙНЫЙ МАГАЗИН</h2><div class="grid" id="weaponList"></div></div>
+</section>
+
+<section id="skins" class="page hidden">
+ <div class="panel"><h2>🎨 СКИНЫ</h2><div class="grid" id="skinList"></div></div>
+</section>
+
+<section id="cases" class="page hidden">
+ <div class="panel">
+  <h2>🎁 КЕЙСЫ</h2>
+  <div class="grid">
+   <div class="item"><div class="pic">🔫</div><h3>КЕЙС ОРУЖИЯ</h3><p>Случайное оружие</p><b>250 ◆</b><button onclick="openCase('weapon')">ОТКРЫТЬ</button></div>
+   <div class="item"><div class="pic">🎨</div><h3>КЕЙС СКИНОВ</h3><p>Случайный скин</p><b>100 ◆</b><button onclick="openCase('skin')">ОТКРЫТЬ</button></div>
+  </div>
+  <p id="shopResult"></p>
+ </div>
+</section>
+
+<section id="battle" class="page hidden">
+ <canvas id="screen"></canvas>
+ <div id="gameHud">
+  <div class="status">
+   <span>❤️ <b id="hp">100</b></span>
+   <span>🤖 <b id="enemyCount">0</b></span>
+   <span>◆ <b id="battleMoney">500</b></span>
+  </div>
+  <div id="battleMessage">АРЕНА</div>
+  <div id="ammoLabel">🔋 <span id="ammo">12</span></div>
+  <div id="weaponLabel">ЭНЕРГО-БЛАСТЕР</div>
+  <div id="left"><div id="knob"></div></div>
+  <div id="look"></div>
+  <div class="controls">
+   <button class="jump" onclick="jump()">ПРЫЖОК</button>
+   <button class="grenade" onclick="throwGrenade()">💣<br>ГРАНАТА</button>
+   <button onclick="reload()">↻<br>ЗАРЯД</button>
+   <button class="fire" onclick="shoot()">ОГОНЬ</button>
+  </div>
+ </div>
+</section>
+
+<div id="rotateScreen">
+ <div class="rotateBox">
+  <span class="phone">📱</span>
+  <h2>ПОВЕРНИТЕ ТЕЛЕФОН</h2>
+  <p>Для игры HERO ARENA необходимо горизонтальное положение телефона.</p>
+  <p>Поверните устройство боком — арена запустится автоматически.</p>
+ </div>
 </div>
-<div id="enemy">🤖</div>
-<div id="player">🦾</div>
-<div id="weaponView">🔫</div>
-<div id="message"></div>
-<div id="look" ontouchstart="lookStart(event)" ontouchmove="lookMove(event)" onmousedown="lookStart(event)" onmousemove="lookMove(event)"></div>
-<div id="controls">
-<div id="stick">
-<button onclick="movePlayer(-1)">◀</button>
-<button onclick="movePlayer(1)">▶</button>
-</div>
-<div style="display:flex;gap:8px">
-<button onclick="reload()">↻</button>
-<button id="fire" onclick="shoot()">ЗАРЯД<br>ОГОНЬ</button>
-</div>
-</div>
-</div>
-<div id="rotate"><div><div style="font-size:55px">📱 ↻</div><h2>ПОВЕРНИ ТЕЛЕФОН ГОРИЗОНТАЛЬНО</h2><p>Для игры нужен горизонтальный экран</p></div></div>
 
 <script>
-const defaultCredits=500;
-let credits=Number(localStorage.getItem('heroArena32_credits'))||defaultCredits;
-let ownedWeapons=JSON.parse(localStorage.getItem('heroArena32_weapons')||'["pistol"]');
-let ownedSkins=JSON.parse(localStorage.getItem('heroArena32_skins')||'["standard"]');
-let ownedHeroes=JSON.parse(localStorage.getItem('heroArena32_heroes')||'["guard"]');
-let selectedWeapon=localStorage.getItem('heroArena32_selectedWeapon')||'pistol';
-let energy=20,kills=0,ammo=12,playing=false,enemyTimer=null,playerPosition=0;
 const weapons=[
-{id:'pistol',name:'ПИСТОЛЕТ',icon:'🔫',price:0,damage:1,ammo:12,description:'Стандартное оружие'},
-{id:'m4',name:'M4',icon:'🔫',price:900,damage:2,ammo:30,description:'Автоматическая винтовка'},
-{id:'m4a1',name:'M4A1',icon:'🟦',price:1200,damage:3,ammo:30,description:'Улучшенная винтовка'},
-{id:'shotgun',name:'ДРОБОВИК',icon:'💥',price:1500,damage:5,ammo:6,description:'Мощный выстрел'},
-{id:'rpg',name:'РПГ',icon:'🚀',price:2000,damage:10,ammo:1,description:'Взрывная атака по области'}
+{id:'pistol',name:'Энерго-бластер',icon:'🔫',price:0,damage:1,ammo:12},
+{id:'m4',name:'Импульсная винтовка',icon:'🔵',price:900,damage:2,ammo:30},
+{id:'m4a1',name:'Плазменный излучатель',icon:'🟦',price:1200,damage:3,ammo:30},
+{id:'shotgun',name:'Плазмодробитель',icon:'💥',price:1500,damage:5,ammo:6},
+{id:'rpg',name:'Ракетный бластер',icon:'🚀',price:2000,damage:10,ammo:1}
 ];
-function save(){
-localStorage.setItem('heroArena32_credits',credits);
-localStorage.setItem('heroArena32_weapons',JSON.stringify(ownedWeapons));
-localStorage.setItem('heroArena32_skins',JSON.stringify(ownedSkins));
-localStorage.setItem('heroArena32_heroes',JSON.stringify(ownedHeroes));
-localStorage.setItem('heroArena32_selectedWeapon',selectedWeapon);
-updateCredits();
+
+const heroes=[
+{id:'recruit',name:'Рекрут',icon:'🤖',price:0,color:'#388ecb',shape:0},
+{id:'titan',name:'Титан',icon:'🦾',price:700,color:'#9b633e',shape:1},
+{id:'phantom',name:'Фантом',icon:'👾',price:1000,color:'#8658bd',shape:2},
+{id:'guardian',name:'Страж',icon:'🛡️',price:1300,color:'#419b79',shape:3}
+];
+
+const skins=[
+{id:'blue',name:'Синий',icon:'🔵'},
+{id:'red',name:'Красный',icon:'🔴'},
+{id:'gold',name:'Золотой',icon:'🟡'},
+{id:'green',name:'Изумрудный',icon:'🟢'},
+{id:'purple',name:'Фиолетовый',icon:'🟣'},
+{id:'ice',name:'Ледяной',icon:'❄️'}
+];
+
+let data;
+try{data=JSON.parse(localStorage.getItem('HA36'))}catch(e){}
+if(!data)data={credits:500,wins:0,ownedWeapons:['pistol'],weapon:'pistol',ownedHeroes:['recruit'],hero:'recruit',ownedSkins:['blue'],skin:'blue'};
+if(!data.ownedWeapons)data.ownedWeapons=['pistol'];
+if(!data.ownedHeroes)data.ownedHeroes=['recruit'];
+if(!data.ownedSkins)data.ownedSkins=['blue'];
+if(!weapons.some(w=>w.id===data.weapon))data.weapon='pistol';
+if(!heroes.some(h=>h.id===data.hero))data.hero='recruit';
+if(!skins.some(s=>s.id===data.skin))data.skin='blue';
+
+let grenades=3;
+function save(){localStorage.setItem('HA36',JSON.stringify(data));updateUI()}
+function updateUI(){
+ document.getElementById('money').textContent='◆ '+data.credits;
+ document.getElementById('wins').textContent=data.wins;
+ document.getElementById('profileHero').textContent=heroes.find(x=>x.id===data.hero).name;
+ document.getElementById('profileWeapon').textContent=weapons.find(x=>x.id===data.weapon).name;
+ document.getElementById('battleMoney').textContent=data.credits;
+ document.getElementById('grenadeCount').textContent=grenades;
 }
-function updateCredits(){
-document.getElementById('credits').textContent=credits;
-document.getElementById('gameCredits').textContent=credits;
+function showPage(id){
+ running=false;
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ if(id==='battle'&&gameStarted&&!waitingOrientation){
+  requestAnimationFrame(()=>{
+   resize();
+   lastFrame=0;
+   running=true;
+   requestAnimationFrame(loop);
+  });
+ }
 }
-function showTab(tab){
-document.querySelectorAll('#menu>.panel').forEach(p=>p.classList.add('hidden'));
-document.getElementById(tab).classList.remove('hidden');
-}
-function renderWeapons(){
-document.getElementById('weaponList').innerHTML=weapons.map(w=>{
-let owned=ownedWeapons.includes(w.id);
-return `<div class="item"><div style="font-size:42px">${w.icon}</div><h3>${w.name}</h3><p>${w.description}</p><p>Урон: ${w.damage}</p><span class="price">${owned?'Куплено':w.price+' кредитов'}</span><button onclick="${owned?`selectWeapon('${w.id}')`:`buyWeapon('${w.id}')`}">${owned?(selectedWeapon===w.id?'ВЫБРАНО':'ВЫБРАТЬ'):'КУПИТЬ'}</button></div>`;
-}).join('');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+function render(){
+ document.getElementById('weaponList').innerHTML=weapons.map(w=>`
+ <div class="item"><div class="pic">${w.icon}</div><h3>${w.name}</h3><p>Урон: ${w.damage} · Заряды: ${w.ammo}</p><b>${w.price} ◆</b>
+ <button onclick="buyWeapon('${w.id}')">${data.ownedWeapons.includes(w.id)?(data.weapon===w.id?'ВЫБРАНО':'ВЫБРАТЬ'):'КУПИТЬ'}</button></div>`).join('');
+ document.getElementById('heroList').innerHTML=heroes.map(h=>`
+ <div class="item"><div class="pic">${h.icon}</div><h3>${h.name}</h3><p>Бронированный боевой робот</p><b>${h.price} ◆</b>
+ <button onclick="buyHero('${h.id}')">${data.ownedHeroes.includes(h.id)?(data.hero===h.id?'ВЫБРАН':'ВЫБРАТЬ'):'КУПИТЬ'}</button></div>`).join('');
+ document.getElementById('skinList').innerHTML=skins.map(s=>`
+ <div class="item"><div class="pic">${s.icon}</div><h3>${s.name}</h3>
+ <button ${data.ownedSkins.includes(s.id)?'':'disabled'} onclick="chooseSkin('${s.id}')">${data.skin===s.id?'НАДЕТ':'ВЫБРАТЬ'}</button></div>`).join('');
+ updateUI();
 }
 function buyWeapon(id){
-let w=weapons.find(x=>x.id===id);
-if(!w||ownedWeapons.includes(id))return;
-if(credits<w.price){alert('Недостаточно кредитов!');return}
-credits-=w.price;ownedWeapons.push(id);selectedWeapon=id;save();renderWeapons();alert('Оружие куплено: '+w.name);
+ let w=weapons.find(x=>x.id===id);
+ if(data.ownedWeapons.includes(id))data.weapon=id;
+ else if(data.credits>=w.price){data.credits-=w.price;data.ownedWeapons.push(id);data.weapon=id}
+ else return alert('Недостаточно кредитов');
+ save();render();
 }
-function selectWeapon(id){
-if(!ownedWeapons.includes(id))return;
-selectedWeapon=id;save();renderWeapons();document.getElementById('weaponView').textContent=weapons.find(w=>w.id===id).icon;
+function buyHero(id){
+ let h=heroes.find(x=>x.id===id);
+ if(data.ownedHeroes.includes(id))data.hero=id;
+ else if(data.credits>=h.price){data.credits-=h.price;data.ownedHeroes.push(id);data.hero=id}
+ else return alert('Недостаточно кредитов');
+ save();render();
 }
-function buyHero(id,price){
-if(ownedHeroes.includes(id)){alert('Уже куплено!');return}
-if(credits<price){alert('Недостаточно кредитов!');return}
-credits-=price;ownedHeroes.push(id);save();alert('Герой куплен!');
+function chooseSkin(id){if(data.ownedSkins.includes(id)){data.skin=id;save();render()}}
+function openCase(type){
+ let cost=type==='weapon'?250:100;
+ if(data.credits<cost)return result('Недостаточно кредитов!');
+ data.credits-=cost;
+ if(type==='weapon'){
+  let w=weapons[1+Math.floor(Math.random()*(weapons.length-1))];
+  if(data.ownedWeapons.includes(w.id)){data.credits+=120;result('Дубликат '+w.name+'! +120 кредитов')}
+  else{data.ownedWeapons.push(w.id);data.weapon=w.id;result('🎉 Получено: '+w.name)}
+ }else{
+  let s=skins[Math.floor(Math.random()*skins.length)];
+  if(data.ownedSkins.includes(s.id)){data.credits+=50;result('Дубликат скина! +50 кредитов')}
+  else{data.ownedSkins.push(s.id);data.skin=s.id;result('🎉 Получен скин: '+s.name)}
+ }
+ save();render();
 }
-function buySkin(id,price){
-if(ownedSkins.includes(id)){alert('Уже куплено!');return}
-if(credits<price){alert('Недостаточно кредитов!');return}
-credits-=price;ownedSkins.push(id);save();alert('Скин куплен!');
+function result(t){document.getElementById('shopResult').textContent=t}
+
+/* КАРТА */
+const map=[
+"1111111111111111","1000000000000001","1000110001100001","1000000000000001",
+"1011000110001101","1000000000000001","1000110000000001","1000000001100001",
+"1000000000000001","1011001100011001","1000000000000001","1000110000000001",
+"1000000000000001","1001100001100001","1000000000000001","1111111111111111"
+];
+
+const canvas=document.getElementById('screen');
+const ctx=canvas.getContext('2d');
+let W=0,H=0;
+
+function resize(){
+ let r=canvas.getBoundingClientRect();
+ if(r.width<10||r.height<10)return;
+ W=canvas.width=Math.floor(r.width*devicePixelRatio);
+ H=canvas.height=Math.floor(r.height*devicePixelRatio);
 }
-function openSkinCase(){
-if(credits<100){alert('Недостаточно кредитов!');return}
-credits-=100;save();
-let skins=['neon','fire','gold','ice'];
-let reward=skins[Math.floor(Math.random()*skins.length)];
-let box=document.getElementById('caseResult');
-box.classList.remove('hidden');
-document.getElementById('caseAnimation').textContent='📦';
-document.getElementById('caseReward').textContent='Кейс открывается...';
-setTimeout(()=>{
-if(!ownedSkins.includes(reward)){ownedSkins.push(reward);document.getElementById('caseReward').textContent='Выпал новый скин: '+reward.toUpperCase();}else{credits+=100;document.getElementById('caseReward').textContent='Повторный скин! Возвращено 100 кредитов.';}
-save();
-},1500);
+
+addEventListener('resize',checkOrientation);
+
+let player={x:2.5,y:2.5,a:0,hp:100,ammo:12};
+let enemies=[],running=false,gameStarted=false,waitingOrientation=false;
+let move={x:0,y:0};
+let jumpOffset=0,depth=[],lastShot=0,lastFrame=0;
+
+function wall(x,y){
+ let a=Math.floor(x),b=Math.floor(y);
+ return !map[b]||map[b][a]!=='0';
 }
-function openWeaponCase(){
-if(credits<250){alert('Недостаточно кредитов!');return}
-credits-=250;save();
-let box=document.getElementById('caseResult');
-box.classList.remove('hidden');
-let choices=weapons.filter(w=>w.id!=='pistol');
-let reward=choices[Math.floor(Math.random()*choices.length)];
-let animation=document.getElementById('caseAnimation');
-let label=document.getElementById('caseReward');
-animation.classList.add('case-spin');
-label.textContent='Кейс прокручивается...';
-let count=0;
-let spin=setInterval(()=>{
-animation.textContent=choices[Math.floor(Math.random()*choices.length)].icon;
-count++;
-if(count>=16){
-clearInterval(spin);
-animation.classList.remove('case-spin');
-animation.textContent=reward.icon;
-if(ownedWeapons.includes(reward.id)){
-credits+=120;
-label.textContent='Повторное оружие: '+reward.name+'! +120 кредитов';
-}else{
-ownedWeapons.push(reward.id);
-label.textContent='НОВОЕ ОРУЖИЕ: '+reward.name+'!';
-}
-save();renderWeapons();
-}
-},120);
-}
-function startGame(){
-document.getElementById('menu').classList.add('hidden');
-document.getElementById('game').classList.remove('hidden');
-playing=true;energy=20;kills=0;ammo=weapons.find(w=>w.id===selectedWeapon).ammo;
-document.getElementById('energy').textContent=energy;
-document.getElementById('kills').textContent=kills;
-document.getElementById('weaponView').textContent=weapons.find(w=>w.id===selectedWeapon).icon;
-spawnEnemy();
-}
-function exitGame(){
-playing=false;clearTimeout(enemyTimer);
-document.getElementById('game').classList.add('hidden');
-document.getElementById('menu').classList.remove('hidden');
-save();
-}
+
 function spawnEnemy(){
-if(!playing)return;
-document.getElementById('enemy').style.display='block';
-document.getElementById('enemy').textContent=['🤖','👾','🦾'][Math.floor(Math.random()*3)];
-enemyTimer=setTimeout(()=>{
-if(!playing)return;
-energy=Math.max(0,energy-1);
-document.getElementById('energy').textContent=energy;
-if(energy<=0){document.getElementById('message').textContent='ЭНЕРГИЯ ЗАКОНЧИЛАСЬ!';setTimeout(exitGame,1200);return}
-spawnEnemy();
-},4500);
+ let spots=[[12.5,2.5],[13.5,12.5],[3.5,12.5],[8.5,8.5],[12.5,6.5],[5.5,5.5]];
+ let p;
+ for(let i=0;i<15;i++){
+  let candidate=spots[Math.floor(Math.random()*spots.length)];
+  if(!wall(candidate[0],candidate[1])&&Math.hypot(candidate[0]-player.x,candidate[1]-player.y)>3){p=candidate;break}
+ }
+ if(!p)p=[13.5,13.5];
+ let type=Math.floor(Math.random()*4);
+ let hp=[3,8,3,5][type];
+ enemies.push({x:p[0],y:p[1],hp,max:hp,type,phase:Math.random()*6});
 }
-function shoot(){
-if(!playing)return;
-let w=weapons.find(x=>x.id===selectedWeapon);
-if(ammo<=0){document.getElementById('message').textContent='НЕТ ПАТРОНОВ! Нажми ↻';setTimeout(()=>document.getElementById('message').textContent='',900);return}
-ammo--;
-document.getElementById('message').textContent='⚡ ПОПАДАНИЕ!';
-let enemy=document.getElementById('enemy');
-enemy.style.animation='glow .2s';
-setTimeout(()=>enemy.style.animation='',250);
-clearTimeout(enemyTimer);
-kills++;
-credits+=w.damage*10;
-document.getElementById('kills').textContent=kills;
-document.getElementById('gameCredits').textContent=credits;
-document.getElementById('message').textContent=w.id==='rpg'?'💥 ВЗРЫВ! +'+w.damage*10:'ПОПАДАНИЕ! +'+w.damage*10;
-save();
-setTimeout(()=>document.getElementById('message').textContent='',700);
-if(kills%5===0){energy=Math.min(20,energy+2);document.getElementById('energy').textContent=energy}
-spawnEnemy();
+
+function startGame(){
+ running=false;
+ gameStarted=true;
+ waitingOrientation=true;
+ showPage('battle');
+
+ if(screen.orientation&&screen.orientation.lock){
+  screen.orientation.lock('landscape').catch(()=>{});
+ }
+
+ if(window.innerWidth>window.innerHeight){
+  launchBattle();
+ }else{
+  document.getElementById('rotateScreen').style.display='flex';
+ }
 }
-function reload(){
-let w=weapons.find(x=>x.id===selectedWeapon);
-ammo=w.ammo;
-document.getElementById('message').textContent='ЗАРЯЖЕНО!';
-setTimeout(()=>document.getElementById('message').textContent='',700);
+
+function launchBattle(){
+ if(!gameStarted)return;
+ waitingOrientation=false;
+ document.getElementById('rotateScreen').style.display='none';
+
+ player={x:2.5,y:2.5,a:0,hp:100,ammo:weapons.find(w=>w.id===data.weapon).ammo};
+ enemies=[];
+ grenades=3;
+ move={x:0,y:0};
+ for(let i=0;i<7;i++)spawnEnemy();
+ resetStick();
+
+ requestAnimationFrame(()=>{
+  resize();
+  if(W<10||H<10){
+   setTimeout(launchBattle,100);
+   return;
+  }
+  lastFrame=0;
+  running=true;
+  say('УНИЧТОЖАЙ РОБОТОВ!');
+  updateUI();
+  requestAnimationFrame(loop);
+ });
 }
-function movePlayer(dir){
-playerPosition=Math.max(-120,Math.min(120,playerPosition+dir*25));
-document.getElementById('player').style.left=`calc(50% + ${playerPosition}px)`;
+
+function checkOrientation(){
+ if(!gameStarted)return;
+
+ if(window.innerWidth>window.innerHeight){
+  if(waitingOrientation){
+   launchBattle();
+  }else if(!running){
+   document.getElementById('rotateScreen').style.display='none';
+   requestAnimationFrame(()=>{
+    resize();
+    lastFrame=0;
+    running=true;
+    requestAnimationFrame(loop);
+   });
+  }else{
+   requestAnimationFrame(resize);
+  }
+ }else{
+  if(running){
+   running=false;
+   waitingOrientation=true;
+   document.getElementById('rotateScreen').style.display='flex';
+  }
+ }
 }
-let lookX=0;
-function lookStart(e){lookX=e.touches?e.touches[0].clientX:e.clientX}
-function lookMove(e){
-if(!playing)return;
-let x=e.touches?e.touches[0].clientX:e.clientX;
-if(Math.abs(x-lookX)>25){movePlayer(x>lookX?1:-1);lookX=x}
+
+function say(t){document.getElementById('battleMessage').textContent=t}
+
+function movePlayer(dt){
+ let speed=.0032*dt;
+ let dx=Math.cos(player.a)*move.y*speed-Math.sin(player.a)*move.x*speed;
+ let dy=Math.sin(player.a)*move.y*speed+Math.cos(player.a)*move.x*speed;
+ if(!wall(player.x+dx,player.y))player.x+=dx;
+ if(!wall(player.x,player.y+dy))player.y+=dy;
+
+ enemies.forEach(e=>{
+  let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
+  if(d<.58){player.hp-=.018*dt;return}
+  let nx=e.x+dx/d*.00065*dt,ny=e.y+dy/d*.00065*dt;
+  if(!wall(nx,e.y))e.x=nx;
+  if(!wall(e.x,ny))e.y=ny;
+ });
+
+ // Роботы не проходят друг сквозь друга
+ for(let i=0;i<enemies.length;i++){
+  for(let j=i+1;j<enemies.length;j++){
+   let a=enemies[i],b=enemies[j];
+   let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+   if(d>0&&d<.48){
+    let push=(.48-d)*.025;
+    let nx=dx/d*push,ny=dy/d*push;
+    if(!wall(a.x-nx,a.y-ny)){a.x-=nx;a.y-=ny}
+    if(!wall(b.x+nx,b.y+ny)){b.x+=nx;b.y+=ny}
+   }
+  }
+ }
 }
-updateCredits();
-renderWeapons();
-</script>
-</body>
-</html>
+
+/* ДЕТАЛЬНЫЕ РОБОТЫ */
+function metalRect(x,y,w,h,base){
+ let g=ctx.createLinearGradient(x,y,x+w,y+h);
+ g.addColorStop(0,'#e1edf5');
+ g.addColorStop(.22,base);
+ g.addColorStop(.65,'#263b50');
+ g.addColorStop(1,'#101d2b');
+ ctx.fillStyle=g;
+ ctx.fillRect(x,y,w,h);
+ ctx.strokeStyle='#b9d5e5';
+ ctx.lineWidth=Math.max(1,w*.025);
+ ctx.strokeRect(x,y,w,h);
+}
+
+function drawRobot(x,foot,size,type,hp){
+ let colors=['#c34b4b','#b47a39','#429bc4','#8656b9'];
+ let c=colors[type],s=size;
+ ctx.save();
+ ctx.lineJoin='round';
+
+ ctx.fillStyle='#02060bb0';
+ ctx.beginPath();
+ ctx.ellipse(x,foot,s*.34,s*.065,0,0,Math.PI*2);
+ ctx.fill();
+
+ // Ноги
+ metalRect(x-s*.22,foot-s*.38,s*.15,s*.34,'#42566b');
+ metalRect(x+s*.07,foot-s*.38,s*.15,s*.34,'#42566b');
+
+ ctx.fillStyle='#172737';
+ ctx.beginPath();
+ ctx.arc(x-s*.145,foot-s*.35,s*.065,0,Math.PI*2);
+ ctx.arc(x+s*.145,foot-s*.35,s*.065,0,Math.PI*2);
+ ctx.fill();
+
+ metalRect(x-s*.27,foot-s*.09,s*.23,s*.085,c);
+ metalRect(x+s*.04,foot-s*.09,s*.23,s*.085,c);
+
+ // Корпус
+ if(type===0){
+  metalRect(x-s*.27,foot-s*.77,s*.54,s*.39,c);
+  ctx.fillStyle='#e3f0fa';
+  ctx.fillRect(x-s*.17,foot-s*.73,s*.34,s*.035);
+ }else if(type===1){
+  metalRect(x-s*.38,foot-s*.82,s*.76,s*.49,c);
+  metalRect(x-s*.46,foot-s*.77,s*.16,s*.27,c);
+  metalRect(x+s*.30,foot-s*.77,s*.16,s*.27,c);
+ }else if(type===2){
+  ctx.fillStyle=c;
+  ctx.beginPath();
+  ctx.moveTo(x-s*.26,foot-s*.82);
+  ctx.lineTo(x+s*.26,foot-s*.82);
+  ctx.lineTo(x+s*.19,foot-s*.35);
+  ctx.lineTo(x-s*.19,foot-s*.35);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle='#c9eaff';
+  ctx.stroke();
+ }else{
+  metalRect(x-s*.32,foot-s*.77,s*.64,s*.43,c);
+  metalRect(x-s*.47,foot-s*.76,s*.18,s*.36,c);
+  metalRect(x+s*.29,foot-s*.76,s*.18,s*.36,c);
+ }
+
+ // Реактор
+ let glow=ctx.createRadialGradient(x,foot-s*.58,1,x,foot-s*.58,s*.12);
+ glow.addColorStop(0,'#ffffff');
+ glow.addColorStop(.3,'#77efff');
+ glow.addColorStop(1,'#1672bd00');
+ ctx.fillStyle=glow;
+ ctx.beginPath();
+ ctx.arc(x,foot-s*.58,s*.13,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle='#b8f5ff';
+ ctx.fillRect(x-s*.045,foot-s*.62,s*.09,s*.08);
+
+ // Руки и плечи
+ metalRect(x-s*.45,foot-s*.75,s*.17,s*.27,c);
+ metalRect(x+s*.28,foot-s*.75,s*.17,s*.27,c);
+ metalRect(x-s*.43,foot-s*.51,s*.12,s*.22,'#42566b');
+ metalRect(x+s*.31,foot-s*.51,s*.12,s*.22,'#42566b');
+
+ // Голова
+ if(type===2){
+  ctx.fillStyle=c;
+  ctx.beginPath();
+  ctx.moveTo(x-s*.22,foot-s*.91);
+  ctx.lineTo(x,foot-s*1.13);
+  ctx.lineTo(x+s*.22,foot-s*.91);
+  ctx.closePath();
+  ctx.fill();
+ }else{
+  metalRect(x-s*.20,foot-s*1.02,s*.40,s*.25,type===1?'#8a6544':'#687f94');
+ }
+
+ // Визор
+ ctx.fillStyle='#071522';
+ ctx.fillRect(x-s*.17,foot-s*.94,s*.34,s*.09);
+ ctx.shadowColor=type===3?'#d7aaff':'#67edff';
+ ctx.shadowBlur=s*.12;
+ ctx.fillStyle=type===3?'#d7aaff':'#78eaff';
+ ctx.fillRect(x-s*.12,foot-s*.92,s*.075,s*.035);
+ ctx.fillRect(x+s*.045,foot-s*.92,s*.075,s*.035);
+ ctx.shadowBlur=0;
+
+ // Антенны
+ ctx.strokeStyle='#a8c6dc';
+ ctx.lineWidth=Math.max(1,s*.018);
+ ctx.beginPath();
+ ctx.moveTo(x-s*.15,foot-s*1.01);
+ ctx.lineTo(x-s*.22,foot-s*1.12);
+ ctx.moveTo(x+s*.15,foot-s*1.01);
+ ctx.lineTo(x+s*.22,foot-s*1.12);
+ ctx.stroke();
+
+ // Броня и оружие
+ ctx.fillStyle='#172b3e';
+ ctx.fillRect(x-s*.23,foot-s*.42,s*.46,s*.055);
+ ctx.fillStyle='#d5e4ef';
+ ctx.fillRect(x-s*.055,foot-s*.39,s*.11,s*.025);
+ metalRect(x+s*.35,foot-s*.55,s*.10,s*.25,'#253c52');
+ ctx.fillStyle='#69dcff';
+ ctx.fillRect(x+s*.37,foot-s*.58,s*.06,s*.05);
+
+ ctx.fillStyle='#ffcb62';
+ ctx.fillRect(x-s*.42,foot-s*.72,s*.08,s*.035);
+ ctx.fillRect(x+s*.34,foot-s*.72,s*.08,s*.035);
+
+ // Здоровье
+ ctx.fillStyle='#291414';
+ ctx.fillRect(x-s*.36,foot-s*1.19,s*.72,Math.max(3,s*.025));
+ ctx.fillStyle='#ff6464';
+ ctx.fillRect(x-s*.36,foot-s*1.19,s*.72*Math.max(0,hp),Math.max(3,s*.025));
+ ctx.restore();
+}
+
+function renderWorld(){
+ let horizon=H*.48+jumpOffset*devicePixelRatio;
+
+ let sky=ctx.createLinearGradient(0,0,0,horizon);
+ sky.addColorStop(0,'#263e59');
+ sky.addColorStop(1,'#91a9bd');
+ ctx.fillStyle=sky;
+ ctx.fillRect(0,0,W,horizon);
+
+ let floor=ctx.createLinearGradient(0,horizon,0,H);
+ floor.addColorStop(0,'#566574');
+ floor.addColorStop(1,
