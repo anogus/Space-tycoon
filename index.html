@@ -4,211 +4,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>HERO ARENA</title>
+<title>HERO ARENA 3D</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080e1c;color:#eaf5ff;font-family:Arial,sans-serif;overflow:hidden}
-button{border:1px solid #385878;background:#142b45;color:white;padding:11px 15px;border-radius:10px;font-weight:bold}
-button:active{transform:scale(.96)}
-button:disabled{opacity:.4}
-#game{position:fixed;inset:0;background:radial-gradient(circle at center,#182d45,#080e1c 75%)}
-canvas{width:100%;height:100%;display:block}
-#top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
-.stat{background:#071526dd;border:1px solid #34516d;padding:8px 11px;border-radius:10px;font-size:13px}
-#menu{position:absolute;inset:0;background:#07101bee;overflow:auto;padding:15px;z-index:5}
-h1{text-align:center;color:#66dcff;letter-spacing:4px;text-shadow:0 0 20px #009dff}
-h2{color:#8ce5ff}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:15px 0}
-.tabs button{font-size:12px}
-.panel{max-width:900px;margin:auto}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
-.card{background:linear-gradient(145deg,#172e49,#0b192c);border:1px solid #31516d;border-radius:13px;padding:10px;text-align:center;min-width:0}
-.card canvas{height:105px;background:radial-gradient(circle,#244766,#0a1728);border-radius:8px}
-.card strong{display:block;margin:7px 0;color:#a8eaff}
-.card small{color:#9cb7ce;display:block;min-height:30px}
-.card button{width:100%;margin-top:7px}
-#hud{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
-#hud button,#stick{pointer-events:auto}
-.controls{display:flex;gap:7px;align-items:end}
-.action{width:58px;height:58px;border-radius:50%;background:#12385cdd;border:2px solid #5ccfff;font-size:11px}
-#stick{width:115px;height:115px;border:2px solid #65bfe9;border-radius:50%;background:#12314a88;position:relative;touch-action:none}
-#knob{position:absolute;width:43px;height:43px;background:#74dfff;border-radius:50%;left:34px;top:34px;box-shadow:0 0 15px #00aaff}
-#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#020916bb;z-index:4}
-#message{background:#10263e;border:1px solid #4bbdff;border-radius:16px;padding:25px;text-align:center;max-width:340px}
-#toast{position:absolute;top:65px;left:50%;transform:translateX(-50%);background:#143454;padding:10px 18px;border-radius:12px;display:none;z-index:10}
-@media(max-width:600px){.stat{font-size:11px;padding:6px}#hud{bottom:8px}.action{width:51px;height:51px}#stick{width:100px;height:100px}#knob{left:28px;top:28px}}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081321;color:white;font-family:Arial;touch-action:none}
+button{background:#14517b;color:white;border:1px solid #5bd7ff;border-radius:9px;padding:10px;font-weight:bold}
+button:active{transform:scale(.97)}
+#game{position:fixed;inset:0}
+#menu,#end,#pause,#rotate{position:fixed;inset:0;z-index:20;background:#06101bee;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;overflow:auto}
+#end,#pause,#rotate{display:none}
+.panel{width:100%;max-width:950px;max-height:96%;overflow:auto;background:linear-gradient(145deg,#173550,#0b192c);border:1px solid #4bbfff;border-radius:16px;padding:16px}
+h1{color:#75dfff;letter-spacing:2px}
+h2{color:#a6eaff}
+p{color:#c4d9e8;line-height:1.4}
+#menuHeader{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#coins{background:#3b3219;color:#ffe08b;padding:9px;border-radius:8px}
+#tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px 0}
+#tabs button{font-size:12px}
+#tabs .active{background:#087eae}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;text-align:left}
+.item{background:#0b2035;border:1px solid #345b78;border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.item.selected{border-color:#66f3a2;box-shadow:0 0 12px #42ff9b44}
+.pic{height:55px;display:flex;align-items:center;justify-content:center;font-size:35px;background:#18364e;border-radius:8px}
+.item strong{font-size:14px}
+.item small{color:#b4cad9;line-height:1.4}
+.item button{margin-top:auto;font-size:12px}
+#playButton{background:#0787b8;padding:14px 28px;font-size:17px;margin:8px}
+input[type=range]{accent-color:#42d7ff}
+#hud{position:fixed;inset:0;display:none;pointer-events:none;z-index:5}
+#top{position:absolute;top:7px;left:7px;right:7px;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.stat{background:#071526dc;border:1px solid #47708b;padding:6px 8px;border-radius:8px;font-size:12px}
+#bars{position:absolute;top:45px;left:8px;width:135px}
+.bar{height:8px;background:#283744;border:1px solid #8da7b7;border-radius:8px;margin:4px 0;overflow:hidden}
+.bar div{height:100%;width:100%;background:#48e68c}
+#armorBar div{background:#43bfff}
+#leftControls{position:absolute;left:12px;bottom:12px;pointer-events:auto}
+#stick{width:140px;height:140px;border:3px solid #7bcfffaa;background:#153b5c88;border-radius:50%;position:relative;touch-action:none;user-select:none}
+#knob{position:absolute;left:43px;top:43px;width:48px;height:48px;background:#80dfff;border:2px solid #d5f7ff;border-radius:50%;pointer-events:none}
+#rightControls{position:absolute;right:9px;bottom:10px;display:flex;gap:5px;align-items:end;pointer-events:auto}
+.action{width:49px;height:49px;border-radius:50%;padding:2px;font-size:10px;background:#123d60ed;touch-action:none}
+#fire{width:65px;height:65px;background:#8b2635ed;border-color:#ff8291}
+#lookArea{position:absolute;right:0;top:80px;width:58%;height:52%;pointer-events:auto;touch-action:none}
+#mapBox{position:absolute;right:8px;top:53px;width:85px;height:85px;background:#081522cc;border:1px solid #8cc9e5;border-radius:8px;overflow:hidden}
+#minimap{width:85px;height:85px}
+#crosshair{position:fixed;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);pointer-events:none}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:#8beaff;box-shadow:0 0 5px #00cfff}
+#crosshair:before{width:2px;height:22px;left:10px}
+#crosshair:after{height:2px;width:22px;top:10px}
+#rotate{z-index:50;background:#071426}
+.phone{font-size:70px;animation:turn 2s infinite}
+@keyframes turn{50%{transform:rotate(90deg)}}
+@media(max-height:430px){
+ #stick{width:105px;height:105px}
+ #knob{left:31px;top:31px;width:40px;height:40px}
+ #mapBox,#minimap{width:68px;height:68px}
+ .panel{padding:9px}
+}
 </style>
 </head>
 <body>
-<div id="game">
-<canvas id="screen"></canvas>
-<div id="top">
-<div class="stat">❤️ <span id="hp">100</span></div>
-<div class="stat">🌊 Волна <span id="wave">1</span></div>
-<div class="stat">🪙 <span id="coins">0</span></div>
-<div class="stat">🔫 <span id="ammo">30/30</span></div>
-</div>
-<div id="toast"></div>
-<div id="hud">
-<div id="stick"><div id="knob"></div></div>
-<div class="controls">
-<button class="action" onclick="reload()">↻<br>Заряд</button>
-<button class="action" onclick="throwGrenade()">💣<br>Граната</button>
-<button class="action" onclick="switchWeapon()">⇄<br>Оружие</button>
-<button class="action" id="fire">🔥<br>Огонь</button>
-</div>
-</div>
+<div id="game"></div>
+
 <div id="menu">
-<h1>HERO ARENA</h1>
-<p style="text-align:center;color:#8fb4d0">FUTURE ROBOT COMBAT</p>
-<div class="tabs">
-<button onclick="showTab('home')">Главная</button>
-<button onclick="showTab('skins')">Персонажи</button>
-<button onclick="showTab('weapons')">Оружие</button>
-<button onclick="showTab('cases')">Кейсы</button>
-<button onclick="showTab('inventory')">Инвентарь</button>
+ <div class="panel">
+  <div id="menuHeader"><h1>HERO ARENA 3D</h1><div id="coins">🪙 1000</div></div>
+  <h2>DESERT STRIKE</h2>
+  <p>Собирай экипировку, открывай кейсы и сражайся с роботами!</p>
+  <div id="tabs">
+   <button data-tab="home" class="active">Главная</button>
+   <button data-tab="weapons">Оружие</button>
+   <button data-tab="grenades">Гранаты</button>
+   <button data-tab="heroes">Персонажи</button>
+   <button data-tab="cases">Кейсы</button>
+   <button data-tab="inventory">Инвентарь</button>
+   <button data-tab="settings">⚙️ Настройки</button>
+  </div>
+  <div id="content"></div>
+  <button id="playButton">▶ НАЧАТЬ ИГРУ</button>
+  <p id="best"></p>
+ </div>
 </div>
-<div class="panel" id="content"></div>
+
+<div id="hud">
+ <div id="top">
+  <div class="stat">❤️ <span id="hp">100</span></div>
+  <div class="stat">🛡️ <span id="armor">0</span></div>
+  <div class="stat">🌊 <span id="wave">1</span></div>
+  <div class="stat">🤖 <span id="bots">0</span></div>
+  <div class="stat">🔫 <span id="ammo">12/12</span></div>
+  <button id="pauseBtn" style="pointer-events:auto">Ⅱ</button>
+ </div>
+ <div id="bars">
+  <div class="bar"><div id="hpFill"></div></div>
+  <div class="bar" id="armorBar"><div id="armorFill"></div></div>
+ </div>
+ <div id="mapBox"><canvas id="minimap" width="85" height="85"></canvas></div>
+ <div id="crosshair"></div>
+ <div id="lookArea"></div>
+ <div id="leftControls"><div id="stick"><div id="knob"></div></div></div>
+ <div id="rightControls">
+  <button class="action" id="reload">↻<br>ЗАРЯД</button>
+  <button class="action" id="jump">↑<br>ПРЫЖОК</button>
+  <button class="action" id="grenadeBtn">💣<br><span id="grenadeCount">2</span></button>
+  <button class="action" id="fire">🔥<br>ОГОНЬ</button>
+ </div>
 </div>
-<div id="overlay"><div id="message"></div></div>
-</div>
-<script>
-const canvas=document.getElementById('screen'),ctx=canvas.getContext('2d');
-let W=innerWidth,H=innerHeight;
-function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio}
-resize();addEventListener('resize',resize);
+
+<div id="rotate"><div><div class="phone">📱</div><h1>ПОВЕРНИ ТЕЛЕФОН</h1><h2>ГОРИЗОНТАЛЬНО</h2><p>Игра работает в горизонтальном режиме</p></div></div>
+<div id="pause"><div class="panel"><h1>ПАУЗА</h1><button id="resume">ПРОДОЛЖИТЬ</button> <button id="quit">В МЕНЮ</button></div></div>
+<div id="end"><div class="panel"><h1>ИГРА ОКОНЧЕНА</h1><h2 id="endWave"></h2><p id="endReward"></p><button id="again">ЕЩЁ РАЗ</button><button id="home">В МЕНЮ</button></div></div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=id=>document.getElementById(id);
-const skins=[
-{id:'scout',name:'Разведчик',price:0,color:'#42d9ff',accent:'#b5f5ff',desc:'Лёгкий и быстрый робот'},
-{id:'soldier',name:'Штурмовик',price:300,color:'#38b77c',accent:'#c5ffb7',desc:'Универсальная боевая броня'},
-{id:'ninja',name:'Кибер-ниндзя',price:500,color:'#8d65ff',accent:'#e3caff',desc:'Тёмная броня с неоновыми линиями'},
-{id:'flame',name:'Пирокиборг',price:700,color:'#ff693e',accent:'#ffe08c',desc:'Броня с огненными элементами'},
-{id:'frost',name:'Крио-страж',price:850,color:'#6cecff',accent:'#ffffff',desc:'Ледяная энергетическая броня'},
-{id:'toxic',name:'Токсик',price:1000,color:'#a2e33d',accent:'#eaff91',desc:'Неоновая броня с зелёным свечением'},
-{id:'samurai',name:'Самурай X',price:1200,color:'#ed496d',accent:'#ffd1df',desc:'Футуристический воин'},
-{id:'phantom',name:'Фантом',price:1500,color:'#9d9dbb',accent:'#ffffff',desc:'Технологичная скрытная броня'},
-{id:'titan',name:'Титан',price:1800,color:'#b47c51',accent:'#ffe0aa',desc:'Массивная тяжёлая броня'},
-{id:'volt',name:'Вольт',price:2100,color:'#ffdf35',accent:'#fff9ad',desc:'Электрический экзоскелет'},
-{id:'cyber',name:'Кибер-лорд',price:2500,color:'#e04cff',accent:'#ffc8ff',desc:'Продвинутая кибернетика'},
-{id:'guardian',name:'Страж галактики',price:3000,color:'#4b91ff',accent:'#c7e4ff',desc:'Элитная защитная броня'},
-{id:'reaper',name:'Жнец',price:3500,color:'#414c67',accent:'#ff526b',desc:'Тёмная броня с красными линзами'},
-{id:'mecha',name:'Меха-прайм',price:4200,color:'#d4a84e',accent:'#fff0a9',desc:'Золотой боевой мех'},
-{id:'nova',name:'Нова',price:5000,color:'#ff70c8',accent:'#ffe1f5',desc:'Звёздная энергетическая броня'},
-{id:'omega',name:'ОМЕГА',price:6500,color:'#e8f4ff',accent:'#65f4ff',desc:'Легендарный робот будущего'}
-];
+
 const weapons=[
-{id:'pistol',name:'Импульсный пистолет',price:0,damage:18,rate:380,mag:12,color:'#65dfff'},
-{id:'rifle',name:'Штурмовая винтовка',price:300,damage:15,rate:125,mag:30,color:'#73ffb0'},
-{id:'shotgun',name:'Плазмодробовик',price:550,damage:12,rate:650,mag:8,color:'#ffb45c'},
-{id:'sniper',name:'Гипер-снайпер',price:800,damage:85,rate:1000,mag:5,color:'#d2a4ff'},
-{id:'laser',name:'Лазерный бластер',price:1100,damage:28,rate:220,mag:24,color:'#ff6cdb'},
-{id:'minigun',name:'Миниган',price:1800,damage:10,rate:65,mag:100,color:'#ffdf62'},
-{id:'plasma',name:'Плазмомёт',price:2300,damage:55,rate:520,mag:12,color:'#65ffeb'},
-{id:'rail',name:'Рельсотрон',price:3500,damage:150,rate:1400,mag:4,color:'#ffffff'}
+['pistol','Пистолет PX','🔫',0,24,340,12],['smg','SMG-7','🔫',250,15,105,35],
+['rifle','Rifle X','🪖',450,29,155,30],['shotgun','Thunder','💥',550,75,700,8],
+['sniper','Phantom','🎯',700,105,900,5],['laser','Laser AR','⚡',850,38,180,28],
+['heavy','Titan MG','🔩',1000,22,90,70],['plasma','Plasma','🟣',1200,55,270,20],
+['burst','Burst-3','🔫',1350,32,180,27],['rail','Railgun','⚡',1600,145,1100,4],
+['cobra','Cobra SMG','🐍',1800,19,85,40],['frost','Frost AR','❄️',2000,34,170,30],
+['nova','Nova Cannon','🌟',2300,95,650,6],['viper','Viper','☠️',2600,42,135,32],
+['storm','Storm X','🌩️',3000,48,125,36],['legend','Legendary Core','💎',4500,75,120,45]
+].map(x=>({id:x[0],name:x[1],icon:x[2],price:x[3],damage:x[4],rate:x[5],ammo:x[6]}));
+
+const grenades=[
+{id:'frag',name:'Осколочная',icon:'💣',price:0,damage:100,radius:7},
+{id:'ice',name:'Ледяная',icon:'❄️',price:250,damage:35,radius:8},
+{id:'electric',name:'Электрическая',icon:'⚡',price:400,damage:80,radius:8},
+{id:'smoke',name:'Дымовая',icon:'☁️',price:300,damage:20,radius:6}
 ];
+
+const heroes=[
+['scout','Scout','🤖',0,100,0,1,0x35b9cf],['titan','Titan','🦾',500,120,80,.85,0x77828d],
+['phantom','Phantom','👾',700,90,15,1.25,0x9d68e5],['cyber','Cyber','🦿',850,110,35,1.08,0x35c9bd],
+['frostbot','Frost Bot','🥶',1000,115,40,1,0x91dcff],['flame','Flame','🔥',1200,105,25,1.1,0xd66a48],
+['guardian','Guardian','🛡️',1450,110,100,.9,0x668caa],['assassin','Assassin','🥷',1700,95,20,1.25,0x393d62],
+['neon','Neon','💠',1900,115,45,1.12,0x32d4ce],['reaper','Reaper','☠️',2200,130,55,1,0x785b8c],
+['gold','Gold Bot','🥇',2500,140,65,1,0xd5a83b],['shadow','Shadow','🌑',2800,100,30,1.3,0x30374d],
+['stormhero','Storm','🌩️',3200,125,55,1.15,0x507eb7],['mecha','Mecha','🦿',3600,150,100,.85,0x77818c],
+['nova','Nova','🌟',4200,135,70,1.18,0x9a69cf],['legend','Legend','👑',5500,150,75,1.1,0xc5a0ff]
+].map(x=>({id:x[0],name:x[1],icon:x[2],price:x[3],hp:x[4],armor:x[5],speed:x[6],color:x[7]}));
+
 const cases=[
-{name:'Обычный кейс',price:150,rarity:0},
-{name:'Армейский кейс',price:300,rarity:1},
-{name:'Редкий кейс',price:500,rarity:2},
-{name:'Золотой кейс',price:800,rarity:3},
-{name:'Эпический кейс',price:1200,rarity:4},
-{name:'Кибер-кейс',price:1800,rarity:5},
-{name:'Мифический кейс',price:2600,rarity:6},
-{name:'Легендарный кейс',price:4000,rarity:7}
-];
-let save={coins:500,ownedSkins:['scout'],skin:'scout',ownedWeapons:['pistol'],weapon:'pistol',ownedGrenades:1,grenades:1,inventory:[],wave:1,best:1};
-try{let old=JSON.parse(localStorage.getItem('heroArenaSave'));if(old)save={...save,...old}}catch(e){}
-function clean(){save.ownedSkins=[...new Set(['scout',...(save.ownedSkins||[]).filter(x=>skins.some(s=>s.id===x))])];save.ownedWeapons=[...new Set(['pistol',...(save.ownedWeapons||[]).filter(x=>weapons.some(w=>w.id===x))])];if(!skins.some(s=>s.id===save.skin)||!save.ownedSkins.includes(save.skin))save.skin='scout';if(!weapons.some(w=>w.id===save.weapon)||!save.ownedWeapons.includes(save.weapon))save.weapon='pistol';save.inventory=Array.isArray(save.inventory)?save.inventory:[];save.grenades=Math.max(0,Number(save.grenades)||0)}
+['basic','Обычный кейс','📦',150],['army','Армейский кейс','🪖',300],
+['rare','Редкий кейс','💙',500],['gold','Золотой кейс','🥇',800],
+['epic','Эпический кейс','💜',1100],['cyber','Кибер-кейс','🤖',1500],
+['mythic','Мифический кейс','🔮',2200],['legendary','Легендарный кейс','👑',3500]
+].map(x=>({id:x[0],name:x[1],icon:x[2],price:x[3]}));
+
+const defaults={coins:1000,best:1,ownedWeapons:['pistol'],ownedGrenades:['frag'],ownedHeroes:['scout'],weapon:'pistol',grenade:'frag',hero:'scout',grenadesCount:2,sensitivity:1};
+let save;
+try{save={...defaults,...JSON.parse(localStorage.getItem('heroArenaCompleteSave')||'{}')}}
+catch(e){save={...defaults}}
+for(const k of ['ownedWeapons','ownedGrenades','ownedHeroes'])if(!Array.isArray(save[k]))save[k]=[];
+
+function clean(){
+ for(const [list,data] of [['ownedWeapons',weapons],['ownedGrenades',grenades],['ownedHeroes',heroes]])save[list]=save[list].filter(id=>data.some(x=>x.id===id));
+ if(!save.ownedWeapons.includes('pistol'))save.ownedWeapons.push('pistol');
+ if(!save.ownedGrenades.includes('frag'))save.ownedGrenades.push('frag');
+ if(!save.ownedHeroes.includes('scout'))save.ownedHeroes.push('scout');
+ if(!save.ownedWeapons.includes(save.weapon))save.weapon='pistol';
+ if(!save.ownedGrenades.includes(save.grenade))save.grenade='frag';
+ if(!save.ownedHeroes.includes(save.hero))save.hero='scout';
+ save.coins=Math.max(0,Number(save.coins)||0);
+ save.best=Math.max(1,Number(save.best)||1);
+ save.sensitivity=Math.max(.2,Math.min(3,Number(save.sensitivity)||1));
+}
 clean();
-function persist(){try{localStorage.setItem('heroArenaSave',JSON.stringify(save))}catch(e){}}
-function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1900)}
-function updateHUD(){$('hp').textContent=Math.max(0,Math.ceil(player.hp));$('wave').textContent=save.wave;$('coins').textContent=save.coins;$('ammo').textContent=ammo+'/'+currentWeapon().mag}
-function currentWeapon(){return weapons.find(w=>w.id===save.weapon)||weapons[0]}
-function showTab(tab){
-let c=$('content');
-if(tab==='home'){c.innerHTML=`<div class="card"><h2>Добро пожаловать в HERO ARENA!</h2><p>Сражайся с роботами, проходи волны, собирай монеты и открывай новых героев.</p><p>Лучший результат: ${save.best} волна</p><p>Гранаты: ${save.grenades}</p><button onclick="startGame()">▶ НАЧАТЬ ИГРУ</button></div>`}
-if(tab==='skins'){c.innerHTML='<h2>Персонажи</h2><div class="cards">'+skins.map(s=>`<div class="card"><canvas id="preview-${s.id}" width="180" height="130"></canvas><strong>${s.name}</strong><small>${s.desc}</small><small>${s.price===0?'Бесплатно':'🪙 '+s.price}</small><button onclick="skinAction('${s.id}')">${save.skin===s.id?'Выбран':save.ownedSkins.includes(s.id)?'Выбрать':'Купить'}</button></div>`).join('')+'</div>';setTimeout(()=>skins.forEach(s=>{let cv=$('preview-'+s.id);if(cv)drawRobotPreview(cv,s,0)}),0)}
-if(tab==='weapons'){c.innerHTML='<h2>Оружейная</h2><div class="cards">'+weapons.map(w=>`<div class="card"><canvas id="weapon-${w.id}" width="180" height="100"></canvas><strong>${w.name}</strong><small>Урон: ${w.damage} · Магазин: ${w.mag}</small><small>${w.price===0?'Бесплатно':'🪙 '+w.price}</small><button onclick="weaponAction('${w.id}')">${save.weapon===w.id?'В руках':save.ownedWeapons.includes(w.id)?'Выбрать':'Купить'}</button></div>`).join('')+'</div>';setTimeout(()=>weapons.forEach(w=>{let cv=$('weapon-'+w.id);if(cv)drawWeaponPreview(cv,w)}),0)}
-if(tab==='cases'){c.innerHTML='<h2>Кейсы</h2><div class="cards">'+cases.map((x,i)=>`<div class="card"><div style="font-size:48px;padding:15px">📦</div><strong>${x.name}</strong><small>Содержит монеты и редкие награды</small><small>🪙 ${x.price}</small><button onclick="openCase(${i})">Открыть</button></div>`).join('')+'</div>'}
-if(tab==='inventory'){c.innerHTML='<h2>Инвентарь</h2><p>Твои предметы и награды:</p><div class="cards">'+(save.inventory.length?save.inventory.map(x=>`<div class="card"><strong>${x.name}</strong><small>${x.type}</small></div>`).join(''):'<p>Пока пусто. Попробуй открыть кейс!</p>')+'</div>'}
+
+function persist(){
+ try{localStorage.setItem('heroArenaCompleteSave',JSON.stringify(save))}catch(e){}
+ $('coins').textContent='🪙 '+save.coins;
+ $('best').textContent='Лучший результат: '+save.best+' волна';
 }
-function skinAction(id){let s=skins.find(x=>x.id===id);if(save.ownedSkins.includes(id)){save.skin=id;toast('Персонаж выбран!')}else if(save.coins>=s.price){save.coins-=s.price;save.ownedSkins.push(id);save.skin=id;toast('Персонаж куплен!')}else toast('Недостаточно монет');persist();updateHUD();showTab('skins')}
-function weaponAction(id){let w=weapons.find(x=>x.id===id);if(save.ownedWeapons.includes(id)){save.weapon=id;ammo=w.mag;toast('Оружие выбрано')}else if(save.coins>=w.price){save.coins-=w.price;save.ownedWeapons.push(id);save.weapon=id;ammo=w.mag;toast('Оружие куплено!')}else toast('Недостаточно монет');persist();updateHUD();showTab('weapons')}
-function openCase(i){let x=cases[i];if(save.coins<x.price){toast('Недостаточно монет');return}save.coins-=x.price;let reward=Math.random();let msg='';if(reward<.42){let n=100*(i+1)+Math.floor(Math.random()*100);save.coins+=n;msg='+'+n+' монет'}else if(reward<.72){let locked=skins.filter(s=>!save.ownedSkins.includes(s.id));if(locked.length){let s=locked[Math.floor(Math.random()*locked.length)];save.ownedSkins.push(s.id);save.inventory.push({name:s.name,type:'Персонаж'});msg='Персонаж: '+s.name}else{save.coins+=300;msg='+300 монет'}}else{let locked=weapons.filter(w=>!save.ownedWeapons.includes(w.id));if(locked.length){let w=locked[Math.floor(Math.random()*locked.length)];save.ownedWeapons.push(w.id);save.inventory.push({name:w.name,type:'Оружие'});msg='Оружие: '+w.name}else{save.grenades+=2;msg='+2 гранаты'}}save.inventory.push({name:x.name+' — награда: '+msg,type:'Открытый кейс'});persist();updateHUD();toast(msg);showTab('cases')}
-showTab('home');
-let player={x:0,y:0,hp:100,angle:0};
-let enemies=[],bullets=[],particles=[],ammo=30,reloading=false,lastShot=0,grenadeFX=[];
-let running=false,fireHeld=false,moveX=0,moveY=0,lastTime=0,screenShake=0;
-function startGame(){ $('menu').style.display='none';$('overlay').style.display='none';player={x:0,y:0,hp:100,angle:0};enemies=[];bullets=[];particles=[];grenadeFX=[];ammo=currentWeapon().mag;running=true;spawnWave();updateHUD()}
-function spawnWave(){let count=3+save.wave*2;for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,d=450+Math.random()*250;let boss=save.wave%5===0&&i===0;let type=boss?'boss':Math.random()<.25?'heavy':Math.random()<.4?'fast':'normal';let hp=boss?500+save.wave*100:type==='heavy'?110:type==='fast'?35:55;enemies.push({x:player.x+Math.cos(a)*d,y:player.y+Math.sin(a)*d,hp,max:hp,type,size:boss?54:type==='heavy'?28:20,speed:type==='fast'?1.5:type==='heavy'?.55:1,color:boss?'#ff3e77':type==='heavy'?'#ff9b48':type==='fast'?'#b16bff':'#55d8dc',hit:0})}}
-function nextWave(){save.coins+=100+save.wave*15;save.wave++;save.best=Math.max(save.best,save.wave);player.hp=Math.min(100,player.hp+20);ammo=currentWeapon().mag;persist();toast('Волна пройдена! +монеты');spawnWave();updateHUD()}
-function drawRobot(c,x,y,size,color,accent,angle=0,boss=false){
-c.save();c.translate(x,y);c.rotate(angle);
-let s=size/40;c.scale(s,s);
-c.shadowBlur=12;c.shadowColor=color;
-c.fillStyle='#101d31';c.strokeStyle=color;c.lineWidth=2.5;
-function rr(x,y,w,h,r,fill,stroke=color){c.beginPath();c.roundRect(x,y,w,h,r);if(fill)c.fill();c.stroke()}
-c.fillStyle='#172c42';rr(-19,-20,38,43,9,true);
-c.fillStyle=color;rr(-16,-18,32,12,4,true);
-c.fillStyle='#263c54';rr(-14,-5,28,21,5,true);
-c.fillStyle=accent;rr(-7,-1,14,4,2,true);
-c.fillStyle='#192d43';rr(-15,-34,30,20,6,true);
-c.fillStyle=color;rr(-12,-32,24,7,3,true);
-c.shadowColor=accent;c.shadowBlur=16;c.fillStyle=accent;
-c.fillRect(-10,-25,6,3);c.fillRect(4,-25,6,3);
-c.shadowBlur=5;c.fillStyle='#17283d';
-rr(-27,-13,9,24,4,true);rr(18,-13,9,24,4,true);
-rr(-15,20,11,19,3,true);rr(4,20,11,19,3,true);
-c.fillStyle=color;rr(-17,34,15,7,2,true);rr(2,34,15,7,2,true);
-c.strokeStyle=accent;c.lineWidth=1.5;
-c.beginPath();c.moveTo(-13,8);c.lineTo(13,8);c.moveTo(0,-17);c.lineTo(0,-10);c.stroke();
-c.fillStyle=accent;
-for(let i=0;i<3;i++)c.fillRect(-10+i*9,13,4,3);
-if(boss){c.strokeStyle='#ff477d';c.lineWidth=4;c.beginPath();c.moveTo(-23,-35);c.lineTo(-13,-49);c.lineTo(-5,-36);c.moveTo(23,-35);c.lineTo(13,-49);c.lineTo(5,-36);c.stroke();c.fillStyle='#ff477d';c.fillRect(-5,-3,10,7)}
-c.restore()
+const weapon=()=>weapons.find(x=>x.id===save.weapon)||weapons[0];
+const grenade=()=>grenades.find(x=>x.id===save.grenade)||grenades[0];
+const hero=()=>heroes.find(x=>x.id===save.hero)||heroes[0];
+
+let tab='home',musicEnabled=true;
+function equip(type,id){save[type]=id;persist();renderMenu()}
+function buy(type,id,price){
+ if(save.coins<price){alert('Не хватает монет!');return false}
+ save.coins-=price;
+ const list=type==='weapon'?'ownedWeapons':type==='grenade'?'ownedGrenades':'ownedHeroes';
+ save[list].push(id);persist();return true;
 }
-function drawRobotPreview(cv,s,angle){let c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);drawRobot(c,90,78,50,s.color,s.accent,angle)}
-function drawWeaponPreview(cv,w){let c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);c.save();c.translate(90,52);c.rotate(-.15);drawWeaponShape(c,w,1);c.restore()}
-function drawWeaponShape(c,w,scale=1){c.save();c.scale(scale,scale);c.shadowBlur=12;c.shadowColor=w.color;c.fillStyle='#172c44';c.strokeStyle=w.color;c.lineWidth=2;
-c.beginPath();c.roundRect(-42,-9,68,18,4);c.fill();c.stroke();
-c.fillStyle=w.color;c.fillRect(-25,-5,38,4);c.fillRect(19,-4,12,8);
-c.fillStyle='#233e59';c.fillRect(-13,8,12,16);c.fillRect(-39,-5,10,10);
-c.fillStyle='#a8f4ff';c.fillRect(24,-3,8,6);
-if(w.id==='shotgun'||w.id==='sniper'||w.id==='rail'){c.fillStyle='#405a73';c.fillRect(-55,-5,18,10);c.fillStyle=w.color;c.fillRect(-57,-2,7,4)}
-if(w.id==='minigun'){for(let i=0;i<4;i++){c.fillStyle=w.color;c.fillRect(24,-8+i*5,25,3)}}
-if(w.id==='plasma'||w.id==='laser'){c.fillStyle=w.color;c.shadowBlur=20;c.beginPath();c.arc(-40,0,7,0,Math.PI*2);c.fill()}
-c.restore()}
-function drawHero(){let s=skins.find(x=>x.id===save.skin)||skins[0];drawRobot(ctx,W/2,H/2,36,s.color,s.accent,0)}
-function drawWorld(){
-ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#081321';ctx.fillRect(0,0,W,H);
-let scale=devicePixelRatio,camX=player.x,camY=player.y;
-ctx.save();ctx.translate(W/2-camX*scale,H/2-camY*scale);
-ctx.strokeStyle='#172c42';ctx.lineWidth=1;
-let step=90*scale;let left=camX*scale-W/2,top=camY*scale-H/2;
-for(let x=Math.floor(left/step)*step;x<left+W+step;x+=step){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+H);ctx.stroke()}
-for(let y=Math.floor(top/step)*step;y<top+H+step;y+=step){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(left+W,y);ctx.stroke()}
-for(let e of enemies){drawRobot(ctx,e.x*scale,e.y*scale,e.size,e.color,e.type==='boss'?'#fff0aa':'#baffff',Math.atan2(player.y-e.y,player.x-e.x),e.type==='boss');if(e.hp<e.max){ctx.fillStyle='#361a2b';ctx.fillRect(e.x*scale-25,e.y*scale-e.size-12,50,5);ctx.fillStyle='#ff507a';ctx.fillRect(e.x*scale-25,e.y*scale-e.size-12,50*Math.max(0,e.hp/e.max),5)}}
-for(let b of bullets){ctx.fillStyle=b.color;ctx.shadowBlur=12;ctx.shadowColor=b.color;ctx.beginPath();ctx.arc(b.x*scale,b.y*scale,4*scale,0,Math.PI*2);ctx.fill()}
-for(let p of particles){ctx.fillStyle=p.color;ctx.globalAlpha=Math.max(0,p.life/25);ctx.fillRect(p.x*scale,p.y*scale,4*scale,4*scale)}ctx.globalAlpha=1;
-for(let g of grenadeFX){ctx.strokeStyle='#ffb74b';ctx.lineWidth=5;ctx.beginPath();ctx.arc(g.x*scale,g.y*scale,g.r*scale,0,Math.PI*2);ctx.stroke()}
-ctx.restore();
-let skin=skins.find(s=>s.id===save.skin)||skins[0];
-drawRobot(ctx,W/2,H/2,38,skin.color,skin.accent,player.angle);
-ctx.save();ctx.translate(W/2,H/2);ctx.rotate(player.angle);drawWeaponShape(ctx,currentWeapon(),.65);ctx.restore();
+function makeCard(icon,name,desc,button,action,selected=false){
+ const el=document.createElement('div');el.className='item'+(selected?' selected':'');
+ el.innerHTML=`<div class="pic">${icon}</div><strong></strong><small></small>`;
+ el.querySelector('strong').textContent=name;el.querySelector('small').textContent=desc;
+ const b=document.createElement('button');b.textContent=button;b.onclick=action;el.append(b);return el;
 }
-function update(dt){
-if(!running)return;
-let speed=3.1*dt/16.7;player.x+=moveX*speed;player.y+=moveY*speed;
-if(fireHeld)shoot();
-for(let e of enemies){let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;e.x+=dx/d*e.speed*dt/16.7;e.y+=dy/d*e.speed*dt/16.7;if(d<35){player.hp-=.13*dt/16.7;if(player.hp<=0){endGame();return}}if(e.hit>0)e.hit--}
-for(let b of bullets){b.x+=b.vx*dt/16.7;b.y+=b.vy*dt/16.7;b.life-=dt/16.7;for(let e of enemies){if(e.hp>0&&Math.hypot(e.x-b.x,e.y-b.y)<e.size*.7){e.hp-=b.damage;b.life=0;e.hit=4;for(let i=0;i<3;i++)particles.push({x:e.x,y:e.y,color:b.color,life:20});break}}}
-bullets=bullets.filter(b=>b.life>0);particles.forEach(p=>{p.life--;p.x+=Math.random()*2-1;p.y+=Math.random()*2-1});particles=particles.filter(p=>p.life>0);
-enemies=enemies.filter(e=>{if(e.hp<=0){save.coins+=e.type==='boss'?500:e.type==='heavy'?35:15;return false}return true});
-if(enemies.length===0)nextWave();
-updateHUD()
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+ tab=b.dataset.tab;
+ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
+ renderMenu();
+});
+
+function renderMenu(){
+ persist();const area=$('content');area.innerHTML='';
+ if(tab==='home')area.innerHTML=`<h2>ТВОЁ СНАРЯЖЕНИЕ</h2><p>🔫 ${weapon().name}<br>🤖 ${hero().name} · ❤️ ${hero().hp} · 🛡️ ${hero().armor}<br>💣 ${grenade().name} · ${save.grenadesCount} шт.</p><p>Побеждай волны роботов и получай монеты!</p>`;
+ if(tab==='weapons'||tab==='grenades'||tab==='heroes'){
+  const grid=document.createElement('div');grid.className='cards';
+  const data=tab==='weapons'?weapons:tab==='grenades'?grenades:heroes;
+  const list=tab==='weapons'?'ownedWeapons':tab==='grenades'?'ownedGrenades':'ownedHeroes';
+  const type=tab==='weapons'?'weapon':tab==='grenades'?'grenade':'hero';
+  data.forEach(x=>{
+   const owned=save[list].includes(x.id),selected=save[type]===x.id;
+   const desc=type==='weapon'?`Урон ${x.damage} · Магазин ${x.ammo}`:type==='grenade'?`Урон ${x.damage} · Радиус ${x.radius}`:`❤️ ${x.hp} · 🛡️ ${x.armor} · Скорость ${Math.round(x.speed*100)}%`;
+   grid.append(makeCard(x.icon,x.name,desc,selected?'Выбрано':owned?'Экипировать':'Купить 🪙 '+x.price,()=>{if(owned)equip(type,x.id);else if(buy(type,x.id,x.price))renderMenu()},selected));
+  });
+  area.append(grid);
+ }
+ if(tab==='cases'){
+  const grid=document.createElement('div');grid.className='cards';
+  cases.forEach(c=>grid.append(makeCard(c.icon,c.name,'Случайная награда',`Открыть 🪙 ${c.price}`,()=>openCase(c))));
+  area.append(grid);
+ }
+ if(tab==='inventory'){
+  const grid=document.createElement('div');grid.className='cards';
+  const all=[...save.ownedWeapons.map(id=>({x:weapons.find(w=>w.id===id),type:'weapon'})),...save.ownedGrenades.map(id=>({x:grenades.find(g=>g.id===id),type:'grenade'})),...save.ownedHeroes.map(id=>({x:heroes.find(h=>h.id===id),type:'hero'}))];
+  all.filter(v=>v.x).forEach(({x,type})=>{const chosen=save[type]===x.id;grid.append(makeCard(x.icon,x.name,'Предмет инвентаря',chosen?'Экипировано':'Выбрать',()=>equip(type,x.id),chosen))});
+  area.append(grid);
+ }
+ if(tab==='settings'){
+  area.innerHTML=`<h2>⚙️ НАСТРОЙКИ</h2><div class="item"><strong>Чувствительность камеры</strong><h2 id="sensValue">${Math.round(save.sensitivity*100)}%</h2><input id="sensSlider" type="range" min="20" max="300" step="5" value="${Math.round(save.sensitivity*100)}" style="width:100%"><button id="sensReset">Сбросить на 100%</button><button id="musicToggle">${musicEnabled?'🔊 Звук включён':'🔇 Звук выключен'}</button></div>`;
+  $('sensSlider').oninput=e=>{save.sensitivity=Number(e.target.value)/100;$('sensValue').textContent=e.target.value+'%';persist()};
+  $('sensReset').onclick=()=>{save.sensitivity=1;renderMenu()};
+  $('musicToggle').onclick=()=>{musicEnabled=!musicEnabled;if(!musicEnabled)stopMusic();else if(running&&!paused){initAudio();startMusic()}renderMenu()};
+ }
 }
-function shoot(){let w=currentWeapon(),now=performance.now();if(now-lastShot<w.rate||reloading)return;if(ammo<=0){reload();return}lastShot=now;ammo--;let a=player.angle;let shots=w.id==='shotgun'?6:1;for(let i=0;i<shots;i++){let spread=(Math.random()-.5)*(w.id==='shotgun'?.45:.035);let ang=a+spread;bullets.push({x:player.x+Math.cos(ang)*35,y:player.y+Math.sin(ang)*35,vx:Math.cos(ang)*12,vy:Math.sin(ang)*12,damage:w.damage/shots,color:w.color,life:55})}updateHUD()}
-function reload(){if(reloading||ammo===currentWeapon().mag)return;reloading=true;toast('Перезарядка...');setTimeout(()=>{ammo=currentWeapon().mag;reloading=false;updateHUD()},1000)}
-function switchWeapon(){let owned=weapons.filter(w=>save.ownedWeapons.includes(w.id));let i=owned.findIndex(w=>w.id===save.weapon);save.weapon=owned[(i+1)%owned.length].id;ammo=currentWeapon().mag;updateHUD();toast(currentWeapon().name)}
-function throwGrenade(){if(save.grenades<=0){toast('Нет гранат');return}save.grenades--;let a=player.angle,x=player.x+Math.cos(a)*170,y=player.y+Math.sin(a)*170;grenadeFX.push({x,y,r:2});setTimeout(()=>{for(let e of enemies){let d=Math.hypot(e.x-x,e.y-y);if(d<180)e.hp-=Math.max(0,180-d)*1.5}grenadeFX=grenadeFX.filter(g=>g.x!==x||g.y!==y);for(let i=0;i<20;i++)particles.push({x:x+(Math.random()-.5)*100,y:y+(Math.random()-.5)*100,color:'#ffad45',life:25})},350);updateHUD()}
-function endGame(){running=false;save.best=Math.max(save.best,save.wave);persist();$('overlay').style.display='flex';$('message').innerHTML=`<h2>ИГРА ОКОНЧЕНА</h2><p>Т
+function openCase(c){
+ if(save.coins<c.price){alert('Не хватает монет!');return}
+ save.coins-=c.price;
+ const pool=[weapons,heroes,grenades][Math.floor(Math.random()*3)];
+ const type=pool===weapons?'weapon':pool===heroes?'hero':'grenade';
+ const list=type==='weapon'?save.ownedWeapons:type==='hero'?save.ownedHeroes:save.ownedGrenades;
+ const available=pool.filter(x=>!list.includes(x.id));
+ if(!available.length){const bonus=150+Math.floor(Math.random()*250);save.coins+=bonus;alert('Дубликат! Вместо него '+bonus+' монет.')}
+ else{const prize=available[Math.floor(Math.random()*available.length)];list.push(prize.id);alert('🎉 Получено: '+prize.name)}
+ persist();renderMenu();
+}
+
+// ЗВУК
+let audioCtx=null,masterGain=null,musicTimer=null,musicStep=0;
+function initAudio(){
+ try{
+  if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.gain.value=.45;masterGain.connect(audioCtx.destination)}
+  if(audioCtx.state==='suspended')audioCtx.resume();
+ }catch(e){}
+}
+function tone(freq,duration,type='square',volume=.1){
+ if(!musicEnabled)return;
+ try{initAudio();if(!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(masterGain);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}
+}
+function noise(duration=.1,volume=.1){
+ if(!musicEnabled)return;
+ try{initAudio();if(!audioCtx)return;const buffer=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*duration),audioCtx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;const src=audioCtx.createBufferSource(),gain=audioCtx.createGain();src.buffer=buffer;gain.gain.value=volume;gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);src.connect(gain);gain.connect(masterGain);src.start()}catch(e){}
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
+function startMusic(){
+ stopMusic();if(!musicEnabled)return;musicStep=0;
+ musicTimer=setInterval(()=>{if(!running||paused||!musicEnabled)return;const n=[110,165,220,165,130,196,247,196][musicStep%8];tone(n,.25,'triangle',.025);if(musicStep%2===0)tone(n/2,.25,'sine',.025);musicStep++},350);
+}
+
+// THREE.JS
+let scene,camera,renderer,clock;
+let running=false,paused=false,enemies=[],walls=[],grenadesInWorld=[];
+let wave=1,hp=100,armor=0,ammo=12,matchCoins=0;
+let yaw=0,pitch=0,vertical=0,onGround=true;
+let reloading=false,lastShot=0,fireHeld=false;
+let gunModel;
+const height=1.7;
+const mats={
+ sand:new THREE.MeshStandardMaterial({color:0xc5a477}),
+ stone:new THREE.MeshStandardMaterial({color:0x8c795e}),
+ crate:new THREE.MeshStandardMaterial({color:0x765238}),
+ metal:new THREE.MeshStandardMaterial({color:0x344c61,metalness:.7,roughness:.3}),
+ dark:new THREE.MeshStandardMaterial({color:0x152536,metalness:.4}),
+ glow:new THREE.MeshStandardMaterial({color:0x40ddff,emissive:0x1288bb,emissiveIntensity:2}),
+ gold:new THREE.MeshStandardMaterial({color:0xe4b45c,metalness:.8}),
+ red:new THREE.MeshStandardMaterial({color:0xb42c36,emissive:0x660000}),
+ white:new THREE.MeshStandardMaterial({color:0xd9e6ef})
+};
+const boxGeo=new THREE.BoxGeometry(1,1,1);
+function box(parent,x,y,z,sx,sy,sz,mat){
+ const m=new THREE.Mesh(boxGeo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+}
+function wall(x,z,w,h,d,mat=mats.stone){
+ const m=box(scene,x,h/2,z,w,h,d,mat);
+ walls.push({x,z,w,d,h,mesh:m});
+ return m;
+}
+function makeMap(){
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(110,110),mats.sand);
+ floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+ // Периметр карты
+ wall(0,-52,105,8,3);wall(0,52,105,8,3);
+ wall(-52,0,3,8,105);wall(52,0,3,8,105);
+
+ // Здания центральной улицы
+ wall(-13,-12,3,5,24);wall(13,-12,3,5,24);
+ wall(-13,15,3,5,22);wall(13,15,3,5,22);
+
+ // Центральное укрытие
+ box(scene,0,1.2,0,5,2.4,4,mats.crate);
+ box(scene,-5,1,7,3,2,3,mats.stone);
+ box(scene,6,1,-7,3,2,3,mats.stone);
+
+ // Площадка A
+ box(scene,29,.5,-27,20,1,18,mats.stone);
+ box(scene,24,1.2,-26,3,2.4,3,mats.crate);
+ box(scene,34,1.2,-21,3,2.4,3,mats.crate);
+ box(scene,34,1.2,-32,3,2.4,3,mats.crate);
+ wall(42,-27,2,4,18);
+
+ // Площадка B
+ box(scene,-29,.5,27,20,1,18,mats.stone);
+ box(scene,-24,1.2,26,3,2.4,3,mats.crate);
+ box(scene,-34,1.2,21,3,2.4,3,mats.crate);
+ box(scene,-34,1.2,32,3,2.4,3,mats.crate);
+ wall(-42,27,2,4,18);
+
+ // Длинный проход
+ wall(0,-39,3,5,22);
+ wall(12,-39,3,5,22);
+ box(scene,6,1,-42,5,2,3,mats.crate);
+
+ // Тоннельные укрытия
+ wall(-35,0,14,4,2);
+ wall(35,0,14,4,2);
+ box(scene,-35,1,10,3,2,3,mats.crate);
+ box(scene,35,1,-10,3,2,3,mats.crate);
+
+ // Дополнительные укрытия
+ const covers=[
+ [-18,-18],[18,18],[-18,18],[18,-18],
+ [-40,-20],[40,20],[-40,20],[40,-20],
+ [0,30],[0,-25],[-25,0],[25,0]
+ ];
+ covers.forEach(([x,z],i)=>box(scene,x,.9,z,3,1.8,3,i%2?mats.crate:mats.stone));
+
+ // Колонны
+ for(let i=0;i<8;i++){
+  const x=(i%2?1:-1)*46,z=-30+i*8;
+  box(scene,x,2,z,2,4,2,mats.stone);
+ }
+}
+function makeGun(){
+ gunModel=new THREE.Group();
+ box(gunModel,.28,-.22,-.65,.18,.18,.8,mats.metal);
+ box(gunModel,.28,-.35,-.4,.13,.24,.22,mats.dark);
+ box(gunModel,.28,-.15,-1.02,.08,.08,.22,mats.glow);
+ camera.add(gunModel);scene.add(camera);
+}
+function initThree(){
+ if(renderer)return;
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x9ac4d6);
+ scene.fog=new THREE.Fog(0x9ac4d6,45,110);
+ camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,160);
+ camera.rotation.order='YXZ';
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.setSize(in
