@@ -4,370 +4,383 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>HERO ARENA 3D</title>
+<title>HERO ARENA 6.0</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081321;color:white;font-family:Arial;touch-action:none}
-button{background:#14517b;color:white;border:1px solid #5bd7ff;border-radius:9px;padding:10px;font-weight:bold}
-button:active{transform:scale(.97)}
-#game{position:fixed;inset:0}
-#menu,#end,#pause,#rotate{position:fixed;inset:0;z-index:20;background:#06101bee;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;overflow:auto}
-#end,#pause,#rotate{display:none}
-.panel{width:100%;max-width:950px;max-height:96%;overflow:auto;background:linear-gradient(145deg,#173550,#0b192c);border:1px solid #4bbfff;border-radius:16px;padding:16px}
-h1{color:#75dfff;letter-spacing:2px}
-h2{color:#a6eaff}
-p{color:#c4d9e8;line-height:1.4}
-#menuHeader{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-#coins{background:#3b3219;color:#ffe08b;padding:9px;border-radius:8px}
-#tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px 0}
-#tabs button{font-size:12px}
-#tabs .active{background:#087eae}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;text-align:left}
-.item{background:#0b2035;border:1px solid #345b78;border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:6px}
-.item.selected{border-color:#66f3a2;box-shadow:0 0 12px #42ff9b44}
-.pic{height:55px;display:flex;align-items:center;justify-content:center;font-size:35px;background:#18364e;border-radius:8px}
-.item strong{font-size:14px}
-.item small{color:#b4cad9;line-height:1.4}
-.item button{margin-top:auto;font-size:12px}
-#playButton{background:#0787b8;padding:14px 28px;font-size:17px;margin:8px}
-input[type=range]{accent-color:#42d7ff}
-#hud{position:fixed;inset:0;display:none;pointer-events:none;z-index:5}
-#top{position:absolute;top:7px;left:7px;right:7px;display:flex;justify-content:space-between;gap:4px;align-items:center}
-.stat{background:#071526dc;border:1px solid #47708b;padding:6px 8px;border-radius:8px;font-size:12px}
-#bars{position:absolute;top:45px;left:8px;width:135px}
-.bar{height:8px;background:#283744;border:1px solid #8da7b7;border-radius:8px;margin:4px 0;overflow:hidden}
-.bar div{height:100%;width:100%;background:#48e68c}
-#armorBar div{background:#43bfff}
-#leftControls{position:absolute;left:12px;bottom:12px;pointer-events:auto}
-#stick{width:140px;height:140px;border:3px solid #7bcfffaa;background:#153b5c88;border-radius:50%;position:relative;touch-action:none;user-select:none}
-#knob{position:absolute;left:43px;top:43px;width:48px;height:48px;background:#80dfff;border:2px solid #d5f7ff;border-radius:50%;pointer-events:none}
-#rightControls{position:absolute;right:9px;bottom:10px;display:flex;gap:5px;align-items:end;pointer-events:auto}
-.action{width:49px;height:49px;border-radius:50%;padding:2px;font-size:10px;background:#123d60ed;touch-action:none}
-#fire{width:65px;height:65px;background:#8b2635ed;border-color:#ff8291}
-#lookArea{position:absolute;right:0;top:80px;width:58%;height:52%;pointer-events:auto;touch-action:none}
-#mapBox{position:absolute;right:8px;top:53px;width:85px;height:85px;background:#081522cc;border:1px solid #8cc9e5;border-radius:8px;overflow:hidden}
-#minimap{width:85px;height:85px}
-#crosshair{position:fixed;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);pointer-events:none}
-#crosshair:before,#crosshair:after{content:"";position:absolute;background:#8beaff;box-shadow:0 0 5px #00cfff}
-#crosshair:before{width:2px;height:22px;left:10px}
-#crosshair:after{height:2px;width:22px;top:10px}
-#rotate{z-index:50;background:#071426}
-.phone{font-size:70px;animation:turn 2s infinite}
-@keyframes turn{50%{transform:rotate(90deg)}}
-@media(max-height:430px){
- #stick{width:105px;height:105px}
- #knob{left:31px;top:31px;width:40px;height:40px}
- #mapBox,#minimap{width:68px;height:68px}
- .panel{padding:9px}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09121e;color:white;font-family:Arial,sans-serif}
+button{border:1px solid #527b9b;background:#1b4260;color:white;border-radius:9px;padding:12px;font-weight:bold}
+#app{height:100%;overflow:auto;background:radial-gradient(ellipse at top,#29465b,#0b1421 65%)}
+header{height:58px;background:#0a1422;display:flex;align-items:center;justify-content:space-between;padding:0 15px}
+.logo{font-size:22px;font-weight:1000;letter-spacing:2px}.logo span{color:#4dbaff}
+.money{color:#ffe18a;font-weight:bold}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#0b1725}
+nav button{min-width:85px;white-space:nowrap}
+nav button.active{background:#176ba3}
+main{padding:15px;max-width:1000px;margin:auto}
+.hero,.card{background:linear-gradient(145deg,#1b3045,#101c2c);border:1px solid #38536c;border-radius:13px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(110deg,#163d59,#152338);padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.small{font-size:12px;color:#9cb2c8}
+#game{display:none;position:fixed;inset:0;background:#111;z-index:10}
+#viewport{position:absolute;inset:0}
+#viewport canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;inset:0;pointer-events:none}
+.hud{position:absolute;background:#07111ddd;padding:8px 11px;border-radius:8px;font-size:13px;font-weight:bold}
+#score{top:8px;left:50%;transform:translateX(-50%)}
+#health{bottom:12px;left:12px}
+#ammo{bottom:12px;right:12px}
+#status{top:43px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}
+#cross:before,#cross:after{content:"";position:absolute;background:white}
+#cross:before{width:2px;height:18px;left:8px}
+#cross:after{height:2px;width:18px;top:8px}
+#exit{pointer-events:auto;position:absolute;right:8px;top:8px;padding:9px}
+#plant{display:none;pointer-events:auto;position:absolute;right:9px;top:53px}
+#touch{position:absolute;inset:0;pointer-events:none}
+#stick{position:absolute;left:18px;bottom:22px;width:120px;height:120px;border:2px solid #ffffff66;border-radius:50%;background:#19364c99;pointer-events:auto;touch-action:none}
+#knob{position:absolute;left:34px;top:34px;width:48px;height:48px;background:#a9d8ff99;border:2px solid white;border-radius:50%;pointer-events:none}
+.action{position:absolute;right:18px;bottom:48px;width:70px;height:70px;border-radius:50%;pointer-events:auto;background:#a52e40;touch-action:none}
+#reload{right:25px;bottom:128px;width:52px;height:52px;background:#24445e}
+#landscape{display:none;position:fixed;inset:0;background:#07111e;z-index:50;align-items:center;justify-content:center;text-align:center;padding:30px}
+#landscape div{font-size:20px;line-height:1.6}
+#end{display:none;position:fixed;inset:0;z-index:30;background:#050a12ee;align-items:center;justify-content:center;padding:20px}
+.endpanel{background:#172a3d;border:1px solid #55738b;border-radius:15px;padding:25px;text-align:center;width:min(400px,100%)}
+@media (orientation:portrait){
+ body.playing #landscape{display:flex}
 }
 </style>
 </head>
 <body>
-<div id="game"></div>
+<div id="app">
+<header>
+ <div class="logo">HERO <span>ARENA</span></div>
+ <div class="money">◆ <span id="money">1200</span></div>
+</header>
+<nav>
+ <button class="active" data-page="play">ИГРАТЬ</button>
+ <button data-page="arsenal">АРСЕНАЛ</button>
+ <button data-page="inventory">ИНВЕНТАРЬ</button>
+ <button data-page="settings">НАСТРОЙКИ</button>
+</nav>
+<main id="content"></main>
+</div>
 
-<div id="menu">
- <div class="panel">
-  <div id="menuHeader"><h1>HERO ARENA 3D</h1><div id="coins">🪙 1000</div></div>
-  <h2>DESERT STRIKE</h2>
-  <p>Собирай экипировку, открывай кейсы и сражайся с роботами!</p>
-  <div id="tabs">
-   <button data-tab="home" class="active">Главная</button>
-   <button data-tab="weapons">Оружие</button>
-   <button data-tab="grenades">Гранаты</button>
-   <button data-tab="heroes">Персонажи</button>
-   <button data-tab="cases">Кейсы</button>
-   <button data-tab="inventory">Инвентарь</button>
-   <button data-tab="settings">⚙️ Настройки</button>
+<div id="game">
+ <div id="viewport"></div>
+ <div id="hud">
+  <div id="score" class="hud">УБИЙСТВА: <span id="kills">0</span></div>
+  <div id="status" class="hud">КОМАНДНЫЙ БОЙ</div>
+  <div id="health" class="hud">♥ <span id="hp">100</span></div>
+  <div id="ammo" class="hud"><span id="weaponName">AKR</span> · <span id="ammoCount">30</span></div>
+  <div id="cross"></div>
+  <button id="exit">ВЫЙТИ</button>
+  <button id="plant">ЗАЛОЖИТЬ</button>
+  <div id="touch">
+   <div id="stick"><div id="knob"></div></div>
+   <button class="action" id="fire">ОГОНЬ</button>
+   <button class="action" id="reload">↻</button>
   </div>
-  <div id="content"></div>
-  <button id="playButton">▶ НАЧАТЬ ИГРУ</button>
-  <p id="best"></p>
  </div>
 </div>
-
-<div id="hud">
- <div id="top">
-  <div class="stat">❤️ <span id="hp">100</span></div>
-  <div class="stat">🛡️ <span id="armor">0</span></div>
-  <div class="stat">🌊 <span id="wave">1</span></div>
-  <div class="stat">🤖 <span id="bots">0</span></div>
-  <div class="stat">🔫 <span id="ammo">12/12</span></div>
-  <button id="pauseBtn" style="pointer-events:auto">Ⅱ</button>
- </div>
- <div id="bars">
-  <div class="bar"><div id="hpFill"></div></div>
-  <div class="bar" id="armorBar"><div id="armorFill"></div></div>
- </div>
- <div id="mapBox"><canvas id="minimap" width="85" height="85"></canvas></div>
- <div id="crosshair"></div>
- <div id="lookArea"></div>
- <div id="leftControls"><div id="stick"><div id="knob"></div></div></div>
- <div id="rightControls">
-  <button class="action" id="reload">↻<br>ЗАРЯД</button>
-  <button class="action" id="jump">↑<br>ПРЫЖОК</button>
-  <button class="action" id="grenadeBtn">💣<br><span id="grenadeCount">2</span></button>
-  <button class="action" id="fire">🔥<br>ОГОНЬ</button>
+<div id="landscape"><div>↻<br>Поверни телефон горизонтально<br><span class="small">HERO ARENA</span></div></div>
+<div id="end">
+ <div class="endpanel">
+  <h2>МАТЧ ЗАВЕРШЁН</h2>
+  <p id="endText"></p>
+  <button id="endMenu">В МЕНЮ</button>
+  <button id="endAgain">ЕЩЁ РАЗ</button>
  </div>
 </div>
-
-<div id="rotate"><div><div class="phone">📱</div><h1>ПОВЕРНИ ТЕЛЕФОН</h1><h2>ГОРИЗОНТАЛЬНО</h2><p>Игра работает в горизонтальном режиме</p></div></div>
-<div id="pause"><div class="panel"><h1>ПАУЗА</h1><button id="resume">ПРОДОЛЖИТЬ</button> <button id="quit">В МЕНЮ</button></div></div>
-<div id="end"><div class="panel"><h1>ИГРА ОКОНЧЕНА</h1><h2 id="endWave"></h2><p id="endReward"></p><button id="again">ЕЩЁ РАЗ</button><button id="home">В МЕНЮ</button></div></div>
 
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
 const $=id=>document.getElementById(id);
-
 const weapons=[
-['pistol','Пистолет PX','🔫',0,24,340,12],['smg','SMG-7','🔫',250,15,105,35],
-['rifle','Rifle X','🪖',450,29,155,30],['shotgun','Thunder','💥',550,75,700,8],
-['sniper','Phantom','🎯',700,105,900,5],['laser','Laser AR','⚡',850,38,180,28],
-['heavy','Titan MG','🔩',1000,22,90,70],['plasma','Plasma','🟣',1200,55,270,20],
-['burst','Burst-3','🔫',1350,32,180,27],['rail','Railgun','⚡',1600,145,1100,4],
-['cobra','Cobra SMG','🐍',1800,19,85,40],['frost','Frost AR','❄️',2000,34,170,30],
-['nova','Nova Cannon','🌟',2300,95,650,6],['viper','Viper','☠️',2600,42,135,32],
-['storm','Storm X','🌩️',3000,48,125,36],['legend','Legendary Core','💎',4500,75,120,45]
-].map(x=>({id:x[0],name:x[1],icon:x[2],price:x[3],damage:x[4],rate:x[5],ammo:x[6]}));
-
-const grenades=[
-{id:'frag',name:'Осколочная',icon:'💣',price:0,damage:100,radius:7},
-{id:'ice',name:'Ледяная',icon:'❄️',price:250,damage:35,radius:8},
-{id:'electric',name:'Электрическая',icon:'⚡',price:400,damage:80,radius:8},
-{id:'smoke',name:'Дымовая',icon:'☁️',price:300,damage:20,radius:6}
+ {id:"p2000",name:"P2000",cost:0,damage:24,mag:13,rate:400},
+ {id:"akr",name:"AKR",cost:2200,damage:29,mag:30,rate:150},
+ {id:"m4",name:"M4",cost:2400,damage:26,mag:30,rate:115},
+ {id:"awp",name:"AWP",cost:4200,damage:100,mag:5,rate:950},
+ {id:"mp5",name:"MP5",cost:1200,damage:18,mag:30,rate:110}
 ];
-
-const heroes=[
-['scout','Scout','🤖',0,100,0,1,0x35b9cf],['titan','Titan','🦾',500,120,80,.85,0x77828d],
-['phantom','Phantom','👾',700,90,15,1.25,0x9d68e5],['cyber','Cyber','🦿',850,110,35,1.08,0x35c9bd],
-['frostbot','Frost Bot','🥶',1000,115,40,1,0x91dcff],['flame','Flame','🔥',1200,105,25,1.1,0xd66a48],
-['guardian','Guardian','🛡️',1450,110,100,.9,0x668caa],['assassin','Assassin','🥷',1700,95,20,1.25,0x393d62],
-['neon','Neon','💠',1900,115,45,1.12,0x32d4ce],['reaper','Reaper','☠️',2200,130,55,1,0x785b8c],
-['gold','Gold Bot','🥇',2500,140,65,1,0xd5a83b],['shadow','Shadow','🌑',2800,100,30,1.3,0x30374d],
-['stormhero','Storm','🌩️',3200,125,55,1.15,0x507eb7],['mecha','Mecha','🦿',3600,150,100,.85,0x77818c],
-['nova','Nova','🌟',4200,135,70,1.18,0x9a69cf],['legend','Legend','👑',5500,150,75,1.1,0xc5a0ff]
-].map(x=>({id:x[0],name:x[1],icon:x[2],price:x[3],hp:x[4],armor:x[5],speed:x[6],color:x[7]}));
-
-const cases=[
-['basic','Обычный кейс','📦',150],['army','Армейский кейс','🪖',300],
-['rare','Редкий кейс','💙',500],['gold','Золотой кейс','🥇',800],
-['epic','Эпический кейс','💜',1100],['cyber','Кибер-кейс','🤖',1500],
-['mythic','Мифический кейс','🔮',2200],['legendary','Легендарный кейс','👑',3500]
-].map(x=>({id:x[0],name:x[1],icon:x[2],price:x[3]}));
-
-const defaults={coins:1000,best:1,ownedWeapons:['pistol'],ownedGrenades:['frag'],ownedHeroes:['scout'],weapon:'pistol',grenade:'frag',hero:'scout',grenadesCount:2,sensitivity:1};
-let save;
-try{save={...defaults,...JSON.parse(localStorage.getItem('heroArenaCompleteSave')||'{}')}}
-catch(e){save={...defaults}}
-for(const k of ['ownedWeapons','ownedGrenades','ownedHeroes'])if(!Array.isArray(save[k]))save[k]=[];
-
-function clean(){
- for(const [list,data] of [['ownedWeapons',weapons],['ownedGrenades',grenades],['ownedHeroes',heroes]])save[list]=save[list].filter(id=>data.some(x=>x.id===id));
- if(!save.ownedWeapons.includes('pistol'))save.ownedWeapons.push('pistol');
- if(!save.ownedGrenades.includes('frag'))save.ownedGrenades.push('frag');
- if(!save.ownedHeroes.includes('scout'))save.ownedHeroes.push('scout');
- if(!save.ownedWeapons.includes(save.weapon))save.weapon='pistol';
- if(!save.ownedGrenades.includes(save.grenade))save.grenade='frag';
- if(!save.ownedHeroes.includes(save.hero))save.hero='scout';
- save.coins=Math.max(0,Number(save.coins)||0);
- save.best=Math.max(1,Number(save.best)||1);
- save.sensitivity=Math.max(.2,Math.min(3,Number(save.sensitivity)||1));
+const defaults={money:1200,ownedWeapons:["p2000","akr"],selectedWeapon:"akr",settings:{sensitivity:5}};
+function load(){
+ try{let s=JSON.parse(localStorage.getItem("heroArena6")||"{}");return {...defaults,...s,settings:{...defaults.settings,...s.settings},ownedWeapons:Array.isArray(s.ownedWeapons)?s.ownedWeapons:defaults.ownedWeapons.slice()}}catch(e){return {...defaults,settings:{...defaults.settings},ownedWeapons:defaults.ownedWeapons.slice()}}
 }
-clean();
-
-function persist(){
- try{localStorage.setItem('heroArenaCompleteSave',JSON.stringify(save))}catch(e){}
- $('coins').textContent='🪙 '+save.coins;
- $('best').textContent='Лучший результат: '+save.best+' волна';
-}
-const weapon=()=>weapons.find(x=>x.id===save.weapon)||weapons[0];
-const grenade=()=>grenades.find(x=>x.id===save.grenade)||grenades[0];
-const hero=()=>heroes.find(x=>x.id===save.hero)||heroes[0];
-
-let tab='home',musicEnabled=true;
-function equip(type,id){save[type]=id;persist();renderMenu()}
-function buy(type,id,price){
- if(save.coins<price){alert('Не хватает монет!');return false}
- save.coins-=price;
- const list=type==='weapon'?'ownedWeapons':type==='grenade'?'ownedGrenades':'ownedHeroes';
- save[list].push(id);persist();return true;
-}
-function makeCard(icon,name,desc,button,action,selected=false){
- const el=document.createElement('div');el.className='item'+(selected?' selected':'');
- el.innerHTML=`<div class="pic">${icon}</div><strong></strong><small></small>`;
- el.querySelector('strong').textContent=name;el.querySelector('small').textContent=desc;
- const b=document.createElement('button');b.textContent=button;b.onclick=action;el.append(b);return el;
-}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
- tab=b.dataset.tab;
- document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
- renderMenu();
-});
-
-function renderMenu(){
- persist();const area=$('content');area.innerHTML='';
- if(tab==='home')area.innerHTML=`<h2>ТВОЁ СНАРЯЖЕНИЕ</h2><p>🔫 ${weapon().name}<br>🤖 ${hero().name} · ❤️ ${hero().hp} · 🛡️ ${hero().armor}<br>💣 ${grenade().name} · ${save.grenadesCount} шт.</p><p>Побеждай волны роботов и получай монеты!</p>`;
- if(tab==='weapons'||tab==='grenades'||tab==='heroes'){
-  const grid=document.createElement('div');grid.className='cards';
-  const data=tab==='weapons'?weapons:tab==='grenades'?grenades:heroes;
-  const list=tab==='weapons'?'ownedWeapons':tab==='grenades'?'ownedGrenades':'ownedHeroes';
-  const type=tab==='weapons'?'weapon':tab==='grenades'?'grenade':'hero';
-  data.forEach(x=>{
-   const owned=save[list].includes(x.id),selected=save[type]===x.id;
-   const desc=type==='weapon'?`Урон ${x.damage} · Магазин ${x.ammo}`:type==='grenade'?`Урон ${x.damage} · Радиус ${x.radius}`:`❤️ ${x.hp} · 🛡️ ${x.armor} · Скорость ${Math.round(x.speed*100)}%`;
-   grid.append(makeCard(x.icon,x.name,desc,selected?'Выбрано':owned?'Экипировать':'Купить 🪙 '+x.price,()=>{if(owned)equip(type,x.id);else if(buy(type,x.id,x.price))renderMenu()},selected));
-  });
-  area.append(grid);
+let save=load();
+function persist(){localStorage.setItem("heroArena6",JSON.stringify(save));$("money").textContent=save.money}
+function weapon(){return weapons.find(w=>w.id===save.selectedWeapon)||weapons[1]}
+function page(name){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ const c=$("content");
+ if(name==="play"){
+ c.innerHTML=`<section class="hero"><p class="small">OFFLINE TACTICAL SHOOTER</p><h1>HERO ARENA</h1><p>Тактические сражения против ботов на новой пустынной карте.</p><div class="grid"><button data-mode="team">⚔ КОМАНДНЫЙ БОЙ<br>5 НА 5</button><button data-mode="training">🎯 ТРЕНИРОВКА</button><button data-mode="bomb">💣 РЕЖИМ БОМБЫ</button></div></section><div class="card">Твоё оружие: <b>${weapon().name}</b><p class="small">Карта: Sand Citadel — оригинальная карта с Long, Mid, Short и тоннелями.</p></div>`;
+ c.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>start(b.dataset.mode));
  }
- if(tab==='cases'){
-  const grid=document.createElement('div');grid.className='cards';
-  cases.forEach(c=>grid.append(makeCard(c.icon,c.name,'Случайная награда',`Открыть 🪙 ${c.price}`,()=>openCase(c))));
-  area.append(grid);
+ if(name==="arsenal"){
+ c.innerHTML="<h1>Арсенал</h1><div class='grid'>"+weapons.map(w=>`<div class="card"><h3>${w.name}</h3><p class="small">Урон ${w.damage} · Магазин ${w.mag}</p><p>${save.ownedWeapons.includes(w.id)?"Есть":w.cost+" ◆"}</p><button data-w="${w.id}">${save.ownedWeapons.includes(w.id)?"ЭКИПИРОВАТЬ":"КУПИТЬ"}</button></div>`).join("")+"</div>";
+ c.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{let w=weapons.find(x=>x.id===b.dataset.w);if(!save.ownedWeapons.includes(w.id)){if(save.money<w.cost){alert("Недостаточно монет");return}save.money-=w.cost;save.ownedWeapons.push(w.id)}save.selectedWeapon=w.id;persist();page("arsenal")});
  }
- if(tab==='inventory'){
-  const grid=document.createElement('div');grid.className='cards';
-  const all=[...save.ownedWeapons.map(id=>({x:weapons.find(w=>w.id===id),type:'weapon'})),...save.ownedGrenades.map(id=>({x:grenades.find(g=>g.id===id),type:'grenade'})),...save.ownedHeroes.map(id=>({x:heroes.find(h=>h.id===id),type:'hero'}))];
-  all.filter(v=>v.x).forEach(({x,type})=>{const chosen=save[type]===x.id;grid.append(makeCard(x.icon,x.name,'Предмет инвентаря',chosen?'Экипировано':'Выбрать',()=>equip(type,x.id),chosen))});
-  area.append(grid);
+ if(name==="inventory")c.innerHTML="<h1>Инвентарь</h1><div class='card'>Экипировано: "+weapon().name+"</div>";
+ if(name==="settings")c.innerHTML=`<h1>Настройки</h1><div class="card">Чувствительность камеры<br><input id="sens" type="range" min="1" max="10" value="${save.settings.sensitivity}"></div>`;
+ if(name==="settings")$("sens").oninput=e=>{save.settings.sensitivity=+e.target.value;persist()};
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>page(b.dataset.page));
+persist();page("play");
+
+let renderer,scene,camera,clock,actors=[],running=false,mode="team";
+let yaw=0,pitch=0,keys={},stickX=0,stickY=0;
+let hp=100,kills=0,ammo=0,lastShot=0,reloading=false;
+let selected=weapon(),player=new THREE.Vector3(0,0,10),loop=0;
+let bomb={planted:false,timer:0};
+const raycaster=new THREE.Raycaster();
+const meshes=[];
+const blockers=[];
+const material=(color,metalness=.1,roughness=.7)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+function mesh(parent,geo,mat,x,y,z){
+ const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
+}
+function character(team,i){
+ const root=new THREE.Group(),blue=team==="blue";
+ const armor=material(blue?0x286b9c:0x9d3038,.25,.5);
+ const dark=material(blue?0x172b3b:0x291b24,.2,.65);
+ const cloth=material(blue?0x344c5a:0x49363a);
+ const metal=material(0x303b43,.75,.3);
+ const visor=material(blue?0x64dfff:0xff6666,.7,.2);
+ const skin=material([0xc58e70,0xd1a181,0x966d59,0xe0b28f][i%4]);
+ const limbs=[];
+ // boots and legs
+ for(const s of [-1,1]){
+  mesh(root,new THREE.BoxGeometry(.3,.18,.42),dark,s*.2,.12,.02);
+  const leg=new THREE.Group();leg.position.set(s*.2,.85,0);root.add(leg);
+  mesh(leg,new THREE.CylinderGeometry(.13,.16,.65,10),cloth,0,-.25,0);
+  mesh(leg,new THREE.SphereGeometry(.15,10,8),armor,0,-.18,.03);
+  limbs.push(leg);
  }
- if(tab==='settings'){
-  area.innerHTML=`<h2>⚙️ НАСТРОЙКИ</h2><div class="item"><strong>Чувствительность камеры</strong><h2 id="sensValue">${Math.round(save.sensitivity*100)}%</h2><input id="sensSlider" type="range" min="20" max="300" step="5" value="${Math.round(save.sensitivity*100)}" style="width:100%"><button id="sensReset">Сбросить на 100%</button><button id="musicToggle">${musicEnabled?'🔊 Звук включён':'🔇 Звук выключен'}</button></div>`;
-  $('sensSlider').oninput=e=>{save.sensitivity=Number(e.target.value)/100;$('sensValue').textContent=e.target.value+'%';persist()};
-  $('sensReset').onclick=()=>{save.sensitivity=1;renderMenu()};
-  $('musicToggle').onclick=()=>{musicEnabled=!musicEnabled;if(!musicEnabled)stopMusic();else if(running&&!paused){initAudio();startMusic()}renderMenu()};
+ // torso and armor
+ mesh(root,new THREE.CylinderGeometry(.36,.3,.75,12),cloth,0,1.15,0);
+ mesh(root,new THREE.BoxGeometry(.68,.58,.34),armor,0,1.18,0);
+ for(let j=0;j<3;j++)mesh(root,new THREE.BoxGeometry(.43,.075,.035),dark,0,1.35-j*.14,.18);
+ // shoulders and arms
+ for(const s of [-1,1]){
+  mesh(root,new THREE.SphereGeometry(.2,12,10),armor,s*.43,1.42,0);
+  const arm=new THREE.Group();arm.position.set(s*.48,1.35,0);root.add(arm);
+  mesh(arm,new THREE.CylinderGeometry(.105,.13,.48,10),cloth,0,-.23,0);
+  mesh(arm,new THREE.SphereGeometry(.115,10,8),dark,0,-.49,.02);
+  limbs.push(arm);
  }
+ mesh(root,new THREE.CylinderGeometry(.1,.12,.18,10),skin,0,1.57,0);
+ mesh(root,new THREE.SphereGeometry(.25,16,14),skin,0,1.83,0);
+ mesh(root,new THREE.SphereGeometry(.255,16,12,0,Math.PI*2,0,Math.PI*.65),dark,0,1.86,0);
+ mesh(root,new THREE.SphereGeometry(.29,16,10,0,Math.PI*2,0,Math.PI*.56),armor,0,1.96,0);
+ mesh(root,new THREE.BoxGeometry(.36,.055,.17),dark,0,1.91,.22);
+ mesh(root,new THREE.BoxGeometry(.31,.09,.045),visor,0,1.88,.245);
+ // headset and backpack
+ for(const s of [-1,1])mesh(root,new THREE.CylinderGeometry(.055,.055,.08,10),metal,s*.25,1.82,0);
+ mesh(root,new THREE.BoxGeometry(.42,.55,.2),dark,0,1.15,-.27);
+ mesh(root,new THREE.BoxGeometry(.3,.12,.24),armor,0,1.3,-.38);
+ // belt
+ mesh(root,new THREE.BoxGeometry(.68,.13,.38),dark,0,.82,0);
+ for(let j=-1;j<=1;j++)mesh(root,new THREE.BoxGeometry(.12,.18,.13),metal,j*.2,.8,.2);
+ // rifle
+ const gun=new THREE.Group();gun.position.set(.32,1.12,.28);root.add(gun);
+ mesh(gun,new THREE.BoxGeometry(.13,.14,.72),metal,0,0,.05);
+ mesh(gun,new THREE.BoxGeometry(.09,.2,.16),dark,0,-.12,.12);
+ const barrel=mesh(gun,new THREE.CylinderGeometry(.035,.035,.3,8),metal,0,0,.53);barrel.rotation.x=Math.PI/2;
+ root.userData.limbs=limbs;root.userData.phase=Math.random()*6;
+ return root;
 }
-function openCase(c){
- if(save.coins<c.price){alert('Не хватает монет!');return}
- save.coins-=c.price;
- const pool=[weapons,heroes,grenades][Math.floor(Math.random()*3)];
- const type=pool===weapons?'weapon':pool===heroes?'hero':'grenade';
- const list=type==='weapon'?save.ownedWeapons:type==='hero'?save.ownedHeroes:save.ownedGrenades;
- const available=pool.filter(x=>!list.includes(x.id));
- if(!available.length){const bonus=150+Math.floor(Math.random()*250);save.coins+=bonus;alert('Дубликат! Вместо него '+bonus+' монет.')}
- else{const prize=available[Math.floor(Math.random()*available.length)];list.push(prize.id);alert('🎉 Получено: '+prize.name)}
- persist();renderMenu();
+function addBox(x,y,z,sx,sy,sz,color){
+ const o=mesh(scene,new THREE.BoxGeometry(sx,sy,sz),material(color),x,y,z);
+ blockers.push(o);return o;
 }
-
-// ЗВУК
-let audioCtx=null,masterGain=null,musicTimer=null,musicStep=0;
-function initAudio(){
- try{
-  if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.gain.value=.45;masterGain.connect(audioCtx.destination)}
-  if(audioCtx.state==='suspended')audioCtx.resume();
- }catch(e){}
-}
-function tone(freq,duration,type='square',volume=.1){
- if(!musicEnabled)return;
- try{initAudio();if(!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(masterGain);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}
-}
-function noise(duration=.1,volume=.1){
- if(!musicEnabled)return;
- try{initAudio();if(!audioCtx)return;const buffer=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*duration),audioCtx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;const src=audioCtx.createBufferSource(),gain=audioCtx.createGain();src.buffer=buffer;gain.gain.value=volume;gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);src.connect(gain);gain.connect(masterGain);src.start()}catch(e){}
-}
-function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
-function startMusic(){
- stopMusic();if(!musicEnabled)return;musicStep=0;
- musicTimer=setInterval(()=>{if(!running||paused||!musicEnabled)return;const n=[110,165,220,165,130,196,247,196][musicStep%8];tone(n,.25,'triangle',.025);if(musicStep%2===0)tone(n/2,.25,'sine',.025);musicStep++},350);
-}
-
-// THREE.JS
-let scene,camera,renderer,clock;
-let running=false,paused=false,enemies=[],walls=[],grenadesInWorld=[];
-let wave=1,hp=100,armor=0,ammo=12,matchCoins=0;
-let yaw=0,pitch=0,vertical=0,onGround=true;
-let reloading=false,lastShot=0,fireHeld=false;
-let gunModel;
-const height=1.7;
-const mats={
- sand:new THREE.MeshStandardMaterial({color:0xc5a477}),
- stone:new THREE.MeshStandardMaterial({color:0x8c795e}),
- crate:new THREE.MeshStandardMaterial({color:0x765238}),
- metal:new THREE.MeshStandardMaterial({color:0x344c61,metalness:.7,roughness:.3}),
- dark:new THREE.MeshStandardMaterial({color:0x152536,metalness:.4}),
- glow:new THREE.MeshStandardMaterial({color:0x40ddff,emissive:0x1288bb,emissiveIntensity:2}),
- gold:new THREE.MeshStandardMaterial({color:0xe4b45c,metalness:.8}),
- red:new THREE.MeshStandardMaterial({color:0xb42c36,emissive:0x660000}),
- white:new THREE.MeshStandardMaterial({color:0xd9e6ef})
-};
-const boxGeo=new THREE.BoxGeometry(1,1,1);
-function box(parent,x,y,z,sx,sy,sz,mat){
- const m=new THREE.Mesh(boxGeo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
-}
-function wall(x,z,w,h,d,mat=mats.stone){
- const m=box(scene,x,h/2,z,w,h,d,mat);
- walls.push({x,z,w,d,h,mesh:m});
- return m;
-}
-function makeMap(){
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(110,110),mats.sand);
- floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-
- // Периметр карты
- wall(0,-52,105,8,3);wall(0,52,105,8,3);
- wall(-52,0,3,8,105);wall(52,0,3,8,105);
-
- // Здания центральной улицы
- wall(-13,-12,3,5,24);wall(13,-12,3,5,24);
- wall(-13,15,3,5,22);wall(13,15,3,5,22);
-
- // Центральное укрытие
- box(scene,0,1.2,0,5,2.4,4,mats.crate);
- box(scene,-5,1,7,3,2,3,mats.stone);
- box(scene,6,1,-7,3,2,3,mats.stone);
-
- // Площадка A
- box(scene,29,.5,-27,20,1,18,mats.stone);
- box(scene,24,1.2,-26,3,2.4,3,mats.crate);
- box(scene,34,1.2,-21,3,2.4,3,mats.crate);
- box(scene,34,1.2,-32,3,2.4,3,mats.crate);
- wall(42,-27,2,4,18);
-
- // Площадка B
- box(scene,-29,.5,27,20,1,18,mats.stone);
- box(scene,-24,1.2,26,3,2.4,3,mats.crate);
- box(scene,-34,1.2,21,3,2.4,3,mats.crate);
- box(scene,-34,1.2,32,3,2.4,3,mats.crate);
- wall(-42,27,2,4,18);
-
- // Длинный проход
- wall(0,-39,3,5,22);
- wall(12,-39,3,5,22);
- box(scene,6,1,-42,5,2,3,mats.crate);
-
- // Тоннельные укрытия
- wall(-35,0,14,4,2);
- wall(35,0,14,4,2);
- box(scene,-35,1,10,3,2,3,mats.crate);
- box(scene,35,1,-10,3,2,3,mats.crate);
-
- // Дополнительные укрытия
- const covers=[
- [-18,-18],[18,18],[-18,18],[18,-18],
- [-40,-20],[40,20],[-40,20],[40,-20],
- [0,30],[0,-25],[-25,0],[25,0]
- ];
- covers.forEach(([x,z],i)=>box(scene,x,.9,z,3,1.8,3,i%2?mats.crate:mats.stone));
-
- // Колонны
- for(let i=0;i<8;i++){
-  const x=(i%2?1:-1)*46,z=-30+i*8;
-  box(scene,x,2,z,2,4,2,mats.stone);
+function buildMap(){
+ scene.background=new THREE.Color(0x9eafb2);
+ scene.fog=new THREE.Fog(0x9eafb2,48,115);
+ scene.add(new THREE.HemisphereLight(0xdceeff,0x514330,1.8));
+ const sun=new THREE.DirectionalLight(0xffe6c6,2.1);sun.position.set(-20,35,15);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const floor=mesh(scene,new THREE.PlaneGeometry(110,110),material(0xb39a75),0,0,0);floor.rotation.x=-Math.PI/2;
+ // outer walls
+ addBox(0,3,-48,100,6,2,0x8c785f);addBox(0,3,48,100,6,2,0x8c785f);
+ addBox(-49,3,0,2,6,96,0x8c785f);addBox(49,3,0,2,6,96,0x8c785f);
+ // desert buildings around the middle
+ addBox(-22,3,-18,18,6,12,0xc0a17b);
+ addBox(22,3,-18,18,6,12,0xb99870);
+ addBox(-22,3,20,18,6,13,0xb8956d);
+ addBox(22,3,20,18,6,13,0xc4a47b);
+ // central mid lane
+ addBox(-7,2,-3,3,4,27,0x8a7358);
+ addBox(7,2,-3,3,4,27,0x8a7358);
+ // long corridor walls
+ addBox(-34,1.8,2,2,3.6,31,0xb99b76);
+ addBox(-24,1.8,2,2,3.6,31,0xb99b76);
+ // short route
+ addBox(17,1.8,-1,2,3.6,23,0xb99b76);
+ addBox(29,1.8,-1,2,3.6,23,0xb99b76);
+ // tunnel entrance and tunnel walls
+ addBox(-12,1.6,28,2,3.2,17,0x76644f);
+ addBox(0,1.6,28,2,3.2,17,0x76644f);
+ addBox(-6,3,36,14,1,2,0x695641);
+ // tunnel inner floor and overhead
+ addBox(-6,2.8,28,14,.5,17,0x62513f);
+ // bombsites
+ for(const [x,z,label] of [[-36,-17,"A"],[35,22,"B"]]){
+  const pad=mesh(scene,new THREE.CylinderGeometry(4,4,.13,32),material(0x258dbb,.3,.5),x,.08,z);
+  pad.material.transparent=true;pad.material.opacity=.65;
+  const ring=mesh(scene,new THREE.TorusGeometry(4,.1,8,32),material(0x65dfff),x,.17,z);ring.rotation.x=Math.PI/2;
+  const canvas=document.createElement("canvas");canvas.width=128;canvas.height=128;
+  const ctx=canvas.getContext("2d");ctx.fillStyle="white";ctx.font="bold 80px Arial";ctx.textAlign="center";ctx.fillText(label,64,90);
+  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),transparent:true}));
+  sprite.position.set(x,5,z);sprite.scale.set(2.4,2.4,1);scene.add(sprite);
  }
+ // cover boxes
+ [[-34,-8],[-29,11],[-12,-14],[12,-12],[30,7],[37,32],[-37,-27],[4,12]].forEach((p,i)=>{
+  addBox(p[0],.9,p[1],3.2,1.8,2.8,i%2?0x806b53:0x9b805f);
+ });
 }
 function makeGun(){
- gunModel=new THREE.Group();
- box(gunModel,.28,-.22,-.65,.18,.18,.8,mats.metal);
- box(gunModel,.28,-.35,-.4,.13,.24,.22,mats.dark);
- box(gunModel,.28,-.15,-1.02,.08,.08,.22,mats.glow);
- camera.add(gunModel);scene.add(camera);
+ const group=new THREE.Group(),color=new THREE.Color("#"+new THREE.Color(0x4c5862).getHexString());
+ mesh(group,new THREE.BoxGeometry(.18,.18,.75),material(color,.55,.3),.35,-.3,-.65);
+ mesh(group,new THREE.BoxGeometry(.11,.23,.17),material(0x202a32),.35,-.46,-.48);
+ const b=mesh(group,new THREE.CylinderGeometry(.035,.035,.48,10),material(0x252b30,.8,.3),.35,-.27,-1.15);b.rotation.x=Math.PI/2;
+ camera.add(group);
 }
-function initThree(){
- if(renderer)return;
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x9ac4d6);
- scene.fog=new THREE.Fog(0x9ac4d6,45,110);
- camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,160);
- camera.rotation.order='YXZ';
+function start(which="team"){
+ mode=which;
+ $("app").style.display="none";$("game").style.display="block";$("end").style.display="none";
+ document.body.classList.add("playing");
+ if(screen.orientation?.lock)screen.orientation.lock("landscape").catch(()=>{});
+ running=true;hp=100;kills=0;selected=weapon();ammo=selected.mag;reloading=false;
+ player.set(0,0,10);yaw=0;pitch=0;bomb={planted:false,timer:0};
+ $("hp").textContent=hp;$("kills").textContent=0;$("ammoCount").textContent=ammo;
+ $("weaponName").textContent=selected.name;
+ $("status").textContent=mode==="bomb"?"РЕЖИМ БОМБЫ · A / B":mode==="training"?"ТРЕНИРОВКА":"КОМАНДНЫЙ БОЙ";
+ $("plant").style.display=mode==="bomb"?"block":"none";$("plant").disabled=false;
+ if(renderer){renderer.dispose();$("viewport").innerHTML=""}
  renderer=new THREE.WebGLRenderer({antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
- renderer.setSize(in
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ $("viewport").appendChild(renderer.domElement);
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.1,150);
+ scene.add(camera);buildMap();makeGun();
+ actors=[];meshes.length=0;
+ for(let i=0;i<9;i++){
+  const team=i<4?"blue":"red",model=character(team,i);
+  model.position.set(team==="blue"?-10-Math.random()*8:10+Math.random()*8,0,(Math.random()-.5)*35);
+  scene.add(model);
+  const a={model,team,hp:100,alive:true,cool:Math.random()+.5,speed:1+Math.random()*.7};
+  actors.push(a);
+  model.traverse(o=>{if(o.isMesh)meshes.push({mesh:o,actor:a})});
+ }
+ clock=new THREE.Clock();resize();cancelAnimationFrame(loop);animate();
+}
+function resize(){
+ if(!renderer||!camera)return;
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
+}
+window.addEventListener("resize",resize);
+
+/* Камера: движение вперёд всегда совпадает с направлением взгляда */
+function look(dx,dy){
+ const sens=save.settings.sensitivity*.0018;
+ yaw-=dx*sens;pitch-=dy*sens;
+ pitch=THREE.MathUtils.clamp(pitch,-1.15,1.15);
+}
+let lookId=null,lastX=0,lastY=0;
+$("viewport").addEventListener("pointerdown",e=>{
+ if(!running)return;
+ if(e.pointerType==="mouse"&&e.button!==0)return;
+ lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;
+ $("viewport").setPointerCapture(e.pointerId);
+});
+$("viewport").addEventListener("pointermove",e=>{
+ if(lookId!==e.pointerId)return;
+ look(e.clientX-lastX,e.clientY-lastY);lastX=e.clientX;lastY=e.clientY;
+});
+function stopLook(e){if(lookId===e.pointerId)lookId=null}
+$("viewport").addEventListener("pointerup",stopLook);
+$("viewport").addEventListener("pointercancel",stopLook);
+
+/* Клавиатура */
+window.addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="KeyR")reload()});
+window.addEventListener("keyup",e=>keys[e.code]=false);
+
+/* Джойстик */
+let stickId=null;
+$("stick").addEventListener("pointerdown",e=>{
+ stickId=e.pointerId;$("stick").setPointerCapture(e.pointerId);updateStick(e);
+});
+$("stick").addEventListener("pointermove",e=>{if(stickId===e.pointerId)updateStick(e)});
+function updateStick(e){
+ const r=$("stick").getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+ const len=Math.hypot(dx,dy),max=43;
+ if(len>max){dx=dx/len*max;dy=dy/len*max}
+ stickX=dx/max;stickY=dy/max;
+ $("knob").style.transform=`translate(${dx}px,${dy}px)`;
+}
+function stopStick(e){
+ if(stickId!==e.pointerId)return;
+ stickId=null;stickX=stickY=0;$("knob").style.transform="";
+}
+$("stick").addEventListener("pointerup",stopStick);
+$("stick").addEventListener("pointercancel",stopStick);
+
+/* Стрельба и перезарядка */
+let fireHeld=false;
+$("fire").addEventListener("pointerdown",e=>{e.preventDefault();fireHeld=true;shoot()});
+$("fire").addEventListener("pointerup",()=>fireHeld=false);
+$("fire").addEventListener("pointercancel",()=>fireHeld=false);
+$("fire").addEventListener("pointerleave",()=>fireHeld=false);
+$("reload").onclick=reload;
+function shoot(){
+ if(!running||reloading)return;
+ const now=performance.now();if(now-lastShot<selected.rate)return;lastShot=now;
+ if(ammo<=0){reload();return}
+ ammo--;$("ammoCount").textContent=ammo;
+ raycaster.setFromCamera(new THREE.Vector2(0,0),camera);
+ const hits=raycaster.intersectObjects(meshes.filter(x=>x.actor.alive).map(x=>x.mesh),false);
+ if(hits.length){
+  const found=meshes.find(x=>x.mesh===hits[0].object);
+  if(found&&found.actor.team==="red"){
+   found.actor.hp-=selected.damage;
+   if(found.actor.hp<=0){
+    found.actor.alive=false;found.actor.model.visible=false;kills++;
+    $("kills").textContent=kills;
+    if(kills%3===0){save.money+=100;persist()}
+    if(mode!=="training"&&kills>=5)finish("Победа! Противники побеждены.",true);
+   }
+  }
+ }
+}
+function reload(){
+ if(!running||reloading)return;
+ reloading=true;$("status").textContent="ПЕРЕЗАРЯДКА...";
+ setTimeout(()=>{if(!running)return;ammo=selected.mag;$("ammoCount").textContent=ammo;reloading=false;$("status").textContent=mode==="bomb"?"РЕЖИМ БОМБЫ":"КОМАНДНЫЙ БОЙ"},1000);
+}
+$("plant").onclick=()=>{
+ if(!running||mode!=="bomb"||bomb.planted)return;
+ const sites=[[-36,-17,"A"],[35,22,"B"]];
+ const site=sites.find(s=>Math.hypot(player.x-s[0],player.z-s[1])<5);
+ if(!site){$("status").textContent="Подойди к площадке A или B";return}
+ $("status").textContent="УСТАНОВКА БОМБЫ...";
+ setTimeout(()=>{if(!running)return;bomb.planted=true;bomb.timer=25;bomb.site=site[2];$("plant").disabled=true;$("status").textContent="БОМБА УСТАНОВЛЕНА НА "+site[2]},2500);
+};
+function updateBots(dt,t){
+ for(const a of actors){
+  if(!a.alive)continue;
+  const p=a.model.position;
+  const target=a.team==="red"?camera.position:(actors.find(x=>x.alive&&x.team==="red")?.model.position||camera.position);
+  const dx=target.x-p.x,dz=target.z-p.z,dist=Math.hypot(dx,dz);
+  if(dist>5){p.x+=dx/dist*a.speed*dt;p.z+=dz/dist*a.speed*dt}
+  a.model.rotation.y=Math.atan2(dx,dz);
+  a.model.userData.limbs.forEach((limb,i)=>limb.rotation.x=dist>5?Math.sin(t*7+i)*.4:0);
+  a.cool-=dt;
+  if(a.team==="red"&&dist<25&&a.cool<=0){
+   a.cool=1.5+Math.random()*1.5;
+   if(Math.random()<.3){hp=Math.max(0,hp-5);$("hp").textContent=hp;if(hp<=0)finish("Тебя победили боты.",false)}
+  }
+ }
+}
+fun
